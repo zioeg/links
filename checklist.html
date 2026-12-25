@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>اللي تاخده من كل محل في 3 مراحل</title>
+<meta name="description" content="قايمة تعلّم عليها وانت واقف في المحل — 15 حاجة على 3 مراحل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231e5c43'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23fff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#19251e;--muted:#68746c;--paper:#f4f1e8;--card:#fffdf7;--line:#e5e2d8;--green:#1e5c43;--lime:#d9efaa;--shadow:0 14px 40px rgba(30,45,34,.08)}
+  *{box-sizing:border-box}
+  html{min-width:320px;background:var(--paper);-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 85% 4%, rgba(217,239,170,.52), transparent 32rem),var(--paper);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(100% - 32px,620px);margin-inline:auto;padding:24px 0 44px}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .back{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:800;text-decoration:none}
+  .back svg{transform:scaleX(-1)}
+  .prog{font-size:11px;color:var(--muted);direction:ltr;letter-spacing:.04em}
+  h1{margin:0 0 8px;font-size:clamp(24px,6.4vw,32px);line-height:1.25;letter-spacing:-.035em;font-weight:850}
+  .intro{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.8}
+  .rule{display:flex;gap:9px;margin:0 0 24px;padding:12px 13px;border:1px solid rgba(30,92,67,.14);border-radius:14px;background:rgba(217,239,170,.3);color:#41563f;font-size:12px;line-height:1.85}
+  .rule svg{flex:0 0 auto;margin-top:2px;color:var(--green)}
+  .stage{margin-bottom:22px}
+  .stage-head{display:flex;align-items:center;gap:9px;margin:0 4px 10px}
+  .stage-num{display:grid;width:22px;height:22px;place-items:center;border-radius:8px;background:var(--green);color:#fff;font-size:11px;font-weight:800}
+  .stage-title{font-size:12px;font-weight:820;letter-spacing:.02em;color:#4a5b51}
+  .rows{display:grid;gap:9px}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 3px 12px rgba(30,45,34,.025);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .16s ease,background .16s ease}
+  .row:hover{border-color:rgba(30,92,67,.3)}
+  .row input{position:absolute;opacity:0;width:0;height:0}
+  .box{flex:0 0 22px;width:22px;height:22px;margin-top:1px;border:1.8px solid #c9c9b6;border-radius:7px;background:#fffdf8;display:grid;place-items:center;transition:background .15s ease,border-color .15s ease}
+  .box svg{opacity:0;transition:opacity .15s ease}
+  .row input:checked ~ .box{background:var(--green);border-color:var(--green)}
+  .row input:checked ~ .box svg{opacity:1}
+  .row input:focus-visible ~ .box{outline:3px solid #8eb87a;outline-offset:2px}
+  .row input:checked ~ .copy .name{color:#8b948c;text-decoration:line-through;text-decoration-thickness:1px}
+  .copy{min-width:0;flex:1}
+  .name{display:block;font-size:13.5px;line-height:1.6;font-weight:740}
+  .why{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.6}
+  .close{margin:26px 0 0;color:#7d857c;font-size:12px;line-height:1.8;text-align:center}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(104,116,108,.18);color:#818a81;font-size:10px}
+  footer .stamp{direction:ltr;letter-spacing:.12em;font-weight:750}
+  .reset{background:none;border:0;padding:4px 0;color:#818a81;font:inherit;font-size:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a class="back" href="index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      كل اللينكات
+    </a>
+    <span class="prog" id="prog">0 / 15</span>
+  </div>
+
+  <h1>اللي تاخده من كل محل في ٣ مراحل</h1>
+  <p class="intro">قايمة تعلّم عليها وانت واقف في المحل. كل حاجة ليها وقتها.</p>
+
+  <div class="rule">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+    <span>المرحلتين التانية والتالتة متتطلبهمش في أول لقاء. اللي يتطلب بدري بيخلي العرض يبان معقد، والمحل بيهرب.</span>
+  </div>
+
+  <div id="stages"></div>
+
+  <p class="close">مش لازم تخلص التلات مراحل في زيارة واحدة.</p>
+
+  <footer>
+    <span class="stamp">ZIO</span>
+    <button class="reset" id="reset" type="button">صفّر التعلّم</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAGES = [
+    { n:1, title:"وانت بتعرض", rows:[
+      { id:"s1-1", name:"اسم المحل ورقمه", why:"زي اللافتة، والرقم اللي المحل بيرد عليه." },
+      { id:"s1-2", name:"صورة المنيو بالأسعار", why:"أهم حاجة في الزيارة، ومنها بتتعمل الصفحة." },
+      { id:"s1-3", name:"اللوجو", why:"بيتحط أول الصفحة وعلى تيكت المطبخ." },
+      { id:"s1-4", name:"العنوان بالتفصيل", why:"الشارع ورقم العمارة، عشان يلاقوك صح." },
+      { id:"s1-5", name:"مواعيد الفتح والقفل", why:"مواعيد كل يوم، والصفحة تقول مفتوح ولا مقفول." },
+      { id:"s1-6", name:"لو ليه أكتر من فرع", why:"اسم وعنوان ومواعيد كل فرع لوحده." }
+    ]},
+    { n:2, title:"لما يوافق أو يقول هجرب", rows:[
+      { id:"s2-1", name:"مناطق التوصيل وسعرها", why:"مناطق صغيرة جوه الحي، وسعر كل واحدة." },
+      { id:"s2-2", name:"أقل أوردر", why:"الصفحة تمنع الطلب تحته وتقول ناقص كام." },
+      { id:"s2-3", name:"وقت التوصيل", why:"الطلب بياخد كام دقيقة، والعميل بيشوفها." },
+      { id:"s2-4", name:"العروض الشغالة", why:"بتظهر في مكان لوحدها قبل ما يختار." },
+      { id:"s2-5", name:"وصف لكل صنف", why:"سطر يقول جواه إيه، ولو مش موجود نكتبه." }
+    ]},
+    { n:3, title:"قبل ما يفتح", rows:[
+      { id:"s3-1", name:"كود دخول المحل", why:"كلمة سر شاشته، محدش غيرهم يشوفها." },
+      { id:"s3-2", name:"اللي هيستخدموا الشاشة", why:"كل واحد باسمه، تعرف مين شاف الطلب." },
+      { id:"s3-3", name:"رقم واتساب الطلبات", why:"رقم شغال على موبايل المحل، الطلب يوصله على طول." },
+      { id:"s3-4", name:"أوردر كامل قدامهم", why:"من موبايلك، يظهر عندهم، وتطبع التيكت." }
+    ]}
+  ];
+
+  var TICK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>';
+  var ALL = [];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  var el = document.getElementById("stages");
+  el.innerHTML = STAGES.map(function(st){
+    return '<section class="stage">' +
+      '<div class="stage-head"><span class="stage-num">' + st.n + '</span><span class="stage-title">' + esc(st.title) + '</span></div>' +
+      '<div class="rows">' + st.rows.map(function(r){
+        ALL.push(r.id);
+        return '<label class="row">' +
+          '<input type="checkbox" data-id="' + esc(r.id) + '">' +
+          '<span class="box">' + TICK + '</span>' +
+          '<span class="copy"><span class="name">' + esc(r.name) + '</span><span class="why">' + esc(r.why) + '</span></span>' +
+        '</label>';
+      }).join("") + '</div>' +
+    '</section>';
+  }).join("");
+
+  function store(){ try { return JSON.parse(localStorage.getItem("zio_checklist") || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem("zio_checklist", JSON.stringify(o)); } catch(e){} }
+
+  var boxes = document.querySelectorAll('input[type=checkbox]');
+  var saved = store();
+  for (var i = 0; i < boxes.length; i++) {
+    if (saved[boxes[i].getAttribute("data-id")]) boxes[i].checked = true;
+  }
+
+  function count(){
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    document.getElementById("prog").textContent = n + " / " + ALL.length;
+  }
+  count();
+
+  el.addEventListener("change", function(e){
+    var id = e.target.getAttribute && e.target.getAttribute("data-id");
+    if (!id) return;
+    var o = store();
+    if (e.target.checked) o[id] = 1; else delete o[id];
+    save(o);
+    count();
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if (!window.confirm("تصفّر كل التعلّم؟")) return;
+    save({});
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    count();
+  });
+})();
+</script>
+</body>
+</html>
