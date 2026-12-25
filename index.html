@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0057">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="theme-color" content="#0a110e" id="theme-color">
 <script>
 (function(){
@@ -221,6 +223,16 @@
   }
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms !important; scroll-behavior:auto !important}}
 
+  /* ===== صف المفتاح (بيبان بس لما يدوس عليه) ===== */
+  .keyrow{display:flex; align-items:center; gap:8px; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:13px; background:var(--card); flex-wrap:wrap}
+  .keyrow[hidden]{display:none}
+  .keyrow label{font-size:11px; font-weight:750; color:var(--muted)}
+  .keyrow input{flex:1 1 220px; min-width:0; min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--field-bg); color:var(--ink); font:inherit; font-size:12px}
+  .keyrow input:focus{outline:none; border-color:var(--line-soft); box-shadow:0 0 0 3px rgba(92,193,150,.16)}
+  .keyrow button{min-height:38px; padding:0 14px; border-radius:10px; font:inherit; font-size:12px; font-weight:750; cursor:pointer}
+  .keyrow .k-save{border:0; background:var(--brand); color:#fff}
+  .keyrow .k-cancel{border:1px solid var(--line); background:var(--seg-bg); color:var(--seg-ink)}
+
   /* ===== زرار الوضع ===== */
   .theme-btn .ico-sun{display:none}
   html[data-theme="dark"] .theme-btn .ico-sun{display:block}
@@ -273,6 +285,13 @@
     <span class="stamp" id="stamp">ZIO</span>
     <button class="own" id="own" type="button">دخول المالك</button>
   </footer>
+
+  <div class="keyrow" id="keyrow" hidden>
+    <label for="f-key">مفتاح التعديل</label>
+    <input id="f-key" type="text" dir="ltr" placeholder="ziohub_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="k-save" id="key-save" type="button">حفظ</button>
+    <button class="k-cancel" id="key-cancel" type="button">إلغاء</button>
+  </div>
 </div>
 
 <div class="addbar">
@@ -352,6 +371,10 @@
   var ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   var state = { items: [], kind: "link", busy: false, key: "" };
+  var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
+  var dataSig = null;           /* بصمة آخر داتا اتعرضت */
+  var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
+  var BUILD = "20261225-0057";
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
   function applyTheme(t){
@@ -466,17 +489,83 @@
     document.getElementById("links-count").textContent = links.length ? String(links.length) : "";
   }
 
+  function sigOf(items){
+    try {
+      return JSON.stringify((items || []).map(function(i){
+        return [i.id, i.title, i.note, i.url, i.kind, i.tag, i.by_agent, i.created_at];
+      }));
+    } catch(e){ return ""; }
+  }
+
+  /* مش بنعيد الرسم لو الشيت مفتوح أو في زرار مسح مستني تأكيد — عشان مفيش حاجة تقاطعه */
+  function canRenderNow(){
+    var sh = document.getElementById("sheet");
+    if (sh && sh.hasAttribute("open")) return false;
+    if (document.querySelector('.del[data-armed="1"]')) return false;
+    return true;
+  }
+  function flushPending(){
+    if (pendingRender && canRenderNow()) { pendingRender = false; render(); }
+  }
+
   function load(){
     return rpc("hub_list").then(function(d){
       var arr = Array.isArray(d) ? d : (d && d.hub_list) || [];
-      state.items = arr.length ? arr : FALLBACK;
-      render();
-      document.getElementById("stamp").textContent = "ZIO · " + fmtDate(new Date().toISOString());
+      var next = arr.length ? arr : FALLBACK;
+      var sig = sigOf(next);
+      if (sig !== dataSig) {
+        dataSig = sig;
+        state.items = next;
+        if (canRenderNow()) { render(); pendingRender = false; }
+        else { pendingRender = true; }
+      }
+      var st = document.getElementById("stamp");
+      if (st) st.textContent = "ZIO · " + fmtDate(new Date().toISOString());
     }).catch(function(){
-      state.items = FALLBACK;
-      render();
+      /* أول تحميل بس هو اللي بيرجع للاحتياطي — بعد كده منمسحش الداتا اللي على الشاشة */
+      if (dataSig === null) {
+        dataSig = sigOf(FALLBACK);
+        state.items = FALLBACK;
+        render();
+      }
     });
   }
+
+  /* ---------- التحديث لوحده ---------- */
+  function poll(){
+    if (document.hidden) return;
+    load();
+  }
+  setInterval(poll, POLL_MS);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+
+  /* ---------- لو نزل نسخة جديدة من الصفحة، نعمل ريفريش لوحدنا ---------- */
+  var RELOAD_GUARD = "zio_hub_reloaded";
+  var lastBuildCheck = 0;
+  function checkBuild(){
+    if (document.hidden) return;
+    var now = Date.now();
+    if (now - lastBuildCheck < 120000) return;
+    lastBuildCheck = now;
+    fetch(location.pathname + "?b=" + now, { cache: "no-store" })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var m = t.match(/data-build="([^"]+)"/);
+        if (!m) return;
+        if (m[1] === BUILD) {
+          try { sessionStorage.removeItem(RELOAD_GUARD); } catch(e){}
+          return;
+        }
+        var tried = "";
+        try { tried = sessionStorage.getItem(RELOAD_GUARD) || ""; } catch(e){}
+        if (tried === m[1]) return;            /* جربنا قبل كده والنسخة القديمة رجعت تاني */
+        if (!canRenderNow()) return;
+        try { sessionStorage.setItem(RELOAD_GUARD, m[1]); } catch(e){}
+        location.reload();
+      })
+      .catch(function(){});
+  }
+  setInterval(checkBuild, 300000);
 
   function toast(msg){
     var t = document.getElementById("toast");
@@ -488,12 +577,15 @@
 
   /* ---------- إضافة ---------- */
   function openSheet(){
-    if (!state.key) { askKey(); return; }
+    if (!state.key) { toast("الكتابة محتاجة مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     document.getElementById("sheet").setAttribute("open", "");
     document.getElementById("f-err").textContent = "";
     setTimeout(function(){ document.getElementById("f-title").focus(); }, 120);
   }
-  function closeSheet(){ document.getElementById("sheet").removeAttribute("open"); }
+  function closeSheet(){
+    document.getElementById("sheet").removeAttribute("open");
+    flushPending();
+  }
 
   function pickKind(k){
     state.kind = k;
@@ -548,7 +640,7 @@
 
   /* ---------- مسح ---------- */
   function del(id, btn){
-    if (!state.key) { askKey(); return; }
+    if (!state.key) { toast("المسح محتاج مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     if (btn.getAttribute("data-armed") !== "1") {
       btn.setAttribute("data-armed", "1");
       btn.textContent = "امسح؟";
@@ -562,6 +654,7 @@
     btn.disabled = true;
     rpc("hub_delete", { p_key: state.key, p_id: id }).then(function(){
       state.items = state.items.filter(function(i){ return i.id !== id; });
+      dataSig = sigOf(state.items);
       render();
       toast("اتمسحت");
       return load();
@@ -573,16 +666,46 @@
     });
   }
 
-  function askKey(){
-    var v = window.prompt("اكتب مفتاح التعديل (بيتخزن على الجهاز ده بس):");
-    if (v && v.trim().length >= 16) {
-      try { localStorage.setItem("zio_hub_key", v.trim()); } catch(e){}
-      state.key = v.trim();
-      document.body.classList.add("owner");
-      toast("التعديل شغال على الجهاز ده");
-    } else if (v) {
-      toast("المفتاح قصير");
-    }
+  /* المفتاح: بيتقرا من الجهاز أو من لينك الـ#k= — من غير أي سؤال.
+     ولو مش موجود، فيه سطر صغير في الآخر يتحط فيه لو حبيت. */
+  function ownLabel(){
+    var b = document.getElementById("own");
+    if (!b) return;
+    b.textContent = state.key ? "المفتاح على الجهاز" : "دخول المالك";
+    b.title = state.key ? "امسح المفتاح من الجهاز" : "مفتاح التعديل";
+  }
+  function showKeyEntry(){
+    var row = document.getElementById("keyrow");
+    if (!row) return;
+    row.hidden = false;
+    var inp = document.getElementById("f-key");
+    inp.value = "";
+    setTimeout(function(){ try { inp.focus(); } catch(e){} }, 60);
+  }
+  function hideKeyEntry(){
+    var row = document.getElementById("keyrow");
+    if (row) row.hidden = true;
+  }
+  function saveKey(){
+    var inp = document.getElementById("f-key");
+    var v = (inp.value || "").trim();
+    if (!v) { hideKeyEntry(); return; }
+    if (v.length < 16) { toast("المفتاح قصير"); return; }
+    try { localStorage.setItem("zio_hub_key", v); } catch(e){}
+    state.key = v;
+    document.body.classList.add("owner");
+    inp.value = "";
+    hideKeyEntry();
+    ownLabel();
+    toast("التعديل شغال على الجهاز ده");
+  }
+  function clearKey(){
+    try { localStorage.removeItem("zio_hub_key"); } catch(e){}
+    state.key = "";
+    document.body.classList.remove("owner");
+    hideKeyEntry();
+    ownLabel();
+    toast("اتشال من الجهاز");
   }
 
   /* ---------- أحداث ---------- */
@@ -596,15 +719,19 @@
     if (seg) { pickKind(seg.getAttribute("data-kind")); return; }
     if (t.id === "add-open") { openSheet(); return; }
     if (t.id === "f-save") { save(); return; }
-    if (t.id === "own") { if (state.key) { try{localStorage.removeItem("zio_hub_key");}catch(err){} state.key=""; document.body.classList.remove("owner"); toast("اتشال من الجهاز"); } else { askKey(); } return; }
+    if (t.id === "own") { if (state.key) { clearKey(); } else { showKeyEntry(); } return; }
+    if (t.id === "key-save") { saveKey(); return; }
+    if (t.id === "key-cancel") { hideKeyEntry(); return; }
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") closeSheet();
+    if (e.key === "Escape") { closeSheet(); hideKeyEntry(); }
+    if (e.key === "Enter" && e.target && e.target.id === "f-key") { e.preventDefault(); saveKey(); }
   });
 
   applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
   bootKey();
+  ownLabel();
   render();
   load();
 })();
