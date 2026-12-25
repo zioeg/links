@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0057">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0315">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -91,7 +91,8 @@
   }
 
   /* ===== الإطار: بيملا الشاشة كلها ===== */
-  .wrap{width:100%; max-width:1700px; margin-inline:auto; padding:clamp(18px,2.2vw,36px) clamp(16px,3vw,44px) 128px}
+  .wrap{width:100%; max-width:1700px; margin-inline:auto; padding:clamp(18px,2.2vw,36px) clamp(16px,3vw,44px) 44px}
+  body.edit .wrap{padding-bottom:128px}
   .topline{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:clamp(20px,2.4vw,34px)}
   .brand{display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.15em; direction:ltr}
   .brand-mark{display:grid; width:30px; height:30px; place-items:center; border-radius:10px; background:var(--brand); color:#fff; font-size:12px; letter-spacing:-.06em}
@@ -125,48 +126,84 @@
     .notice{align-self:end; padding:13px 16px; font-size:12.5px}
   }
 
-  /* ===== الأقسام والكروت ===== */
-  .section{margin-bottom:clamp(20px,2.2vw,32px)}
-  .section-head{display:flex; align-items:baseline; gap:9px; margin:0 4px 11px}
+  /* ===== الأقسام ===== */
+  .section{margin-bottom:clamp(20px,2.2vw,30px)}
+  .section-head{display:flex; align-items:baseline; gap:9px; margin:0 2px 12px}
   .section-title{margin:0; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--muted)}
   .section-count{font-size:11px; color:var(--faint); direction:ltr; letter-spacing:.06em}
-  .list{display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(10px,.9vw,13px)}
-  .card{
-    position:relative; display:flex; min-height:82px; align-items:center; gap:14px;
-    padding:14px 15px; border:1px solid var(--line); border-radius:18px;
-    background:var(--card); box-shadow:var(--card-shadow);
-    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .2s ease;
+
+  /* ===== شبكة البرامج — زي الهوم سكرين ===== */
+  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-content:start}
+  .tile{
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    gap:6px; padding:13px 8px 11px; min-height:118px;
+    border:1px solid var(--line); border-radius:20px; background:var(--card); box-shadow:var(--card-shadow);
+    text-align:center; container-type:inline-size;
+    transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease, background .2s ease;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    -webkit-touch-callout:none;
   }
-  .card:hover{transform:translateY(-2px); border-color:var(--line-soft); box-shadow:var(--shadow)}
-  .card:focus-within{border-color:var(--line-soft)}
-  .card-link{position:absolute; inset:0; border-radius:18px; text-decoration:none; color:inherit; -webkit-tap-highlight-color:transparent}
-  .card-link:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
-  .icon-box{display:grid; flex:0 0 46px; width:46px; height:46px; place-items:center; border-radius:14px; background:var(--icon-bg); color:var(--icon-ink)}
-  .card[data-icon="facebook"] .icon-box{background:var(--icon-fb-bg); color:var(--icon-fb-ink)}
-  .card[data-icon="instagram"] .icon-box{background:var(--icon-ig-bg); color:var(--icon-ig-ink)}
-  .card[data-icon="github"] .icon-box{background:var(--icon-gh-bg); color:var(--icon-gh-ink)}
-  .card[data-icon="supabase"] .icon-box{background:var(--icon-sb-bg); color:var(--icon-sb-ink)}
-  .card[data-icon="report"] .icon-box{background:var(--icon-rp-bg); color:var(--icon-rp-ink)}
-  .copy{min-width:0; flex:1}
-  .name{display:block; font-size:14px; line-height:1.5; font-weight:760; color:var(--ink)}
-  .hint{display:block; margin-top:2px; color:var(--muted); font-size:11px; line-height:1.5}
-  .meta{display:flex; align-items:center; gap:7px; margin-top:6px; flex-wrap:wrap}
-  .chip{display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; background:var(--chip-bg); color:var(--chip-ink); font-size:10px; font-weight:700; line-height:1.7}
-  .chip.date{background:var(--date-bg); color:var(--date-ink)}
-  .chip.agent{background:var(--agent-bg); color:var(--agent-ink)}
-  .arrow{flex:0 0 auto; color:var(--faint)}
-  .del{position:relative; z-index:2; flex:0 0 auto; display:none; place-items:center; width:34px; height:34px; margin-inline-start:2px; border:1px solid var(--del-line); border-radius:11px; background:var(--del-bg); color:var(--del-ink); font-size:14px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent}
-  body.owner .del{display:grid}
-  .del:hover{color:var(--danger); border-color:var(--danger-line)}
-  .del[data-armed="1"]{width:auto; padding:0 10px; background:var(--danger-bg); border-color:var(--danger-line); color:var(--danger); font-size:11px; font-weight:800}
-  .empty{padding:22px 16px; border:1px dashed var(--line); border-radius:16px; color:var(--faint); font-size:12px; text-align:center; line-height:1.8}
+  .tile:hover{transform:translateY(-2px); border-color:var(--line-soft); box-shadow:var(--shadow)}
+  .tile:focus-within{border-color:var(--line-soft)}
+  .tile-link{position:absolute; inset:0; border-radius:20px; text-decoration:none; color:inherit}
+  .tile-link:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+  .tile-icon{display:grid; flex:0 0 auto; width:46px; height:46px; place-items:center; border-radius:15px; background:var(--icon-bg); color:var(--icon-ink); pointer-events:none}
+  .tile-icon svg{width:23px; height:23px}
+  .tile[data-icon="facebook"] .tile-icon{background:var(--icon-fb-bg); color:var(--icon-fb-ink)}
+  .tile[data-icon="instagram"] .tile-icon{background:var(--icon-ig-bg); color:var(--icon-ig-ink)}
+  .tile[data-icon="github"] .tile-icon{background:var(--icon-gh-bg); color:var(--icon-gh-ink)}
+  .tile[data-icon="supabase"] .tile-icon{background:var(--icon-sb-bg); color:var(--icon-sb-ink)}
+  .tile[data-icon="report"] .tile-icon{background:var(--icon-rp-bg); color:var(--icon-rp-ink)}
+  .tile-name{
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:11.5px; line-height:1.45; font-weight:750; color:var(--ink); word-break:break-word; pointer-events:none;
+  }
+  .tile-note{
+    display:none; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:9.5px; line-height:1.5; color:var(--muted); pointer-events:none; max-width:100%;
+  }
+  .tile .chip.kind{display:none}
+  @container (min-width:128px){
+    .tile-name{font-size:12.5px; -webkit-line-clamp:2}
+    .tile-note{display:-webkit-box}
+    .tile .chip.kind{display:inline-flex}
+  }
+  .tile-meta{display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin-top:auto; pointer-events:none}
+  .tile .chip{display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; background:var(--chip-bg); color:var(--chip-ink); font-size:8.5px; font-weight:700; line-height:1.8; white-space:nowrap}
+  .tile .chip.date{background:var(--date-bg); color:var(--date-ink)}
+  .tile .chip.agent{background:var(--agent-bg); color:var(--agent-ink)}
+  .tile-del{
+    position:absolute; top:7px; inset-inline-start:7px; z-index:3; display:none; place-items:center;
+    width:24px; height:24px; border:1px solid var(--del-line); border-radius:9px; background:var(--del-bg);
+    color:var(--del-ink); font-size:11px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  body.edit .tile-del{display:grid}
+  .tile-del:hover{color:var(--danger); border-color:var(--danger-line)}
+  .tile-del[data-armed="1"]{width:auto; min-width:24px; padding:0 6px; background:var(--danger-bg); border-color:var(--danger-line); color:var(--danger); font-size:9px; font-weight:800}
+  @media (pointer:coarse){ .tile-del{width:28px; height:28px; border-radius:10px} }
+  body.edit .tile{cursor:grab}
+  .tile.dragging{
+    transform:scale(1.06); z-index:20; cursor:grabbing; border-color:var(--green);
+    box-shadow:0 20px 44px rgba(0,0,0,.45); opacity:.96;
+  }
+  body.drag-mode{touch-action:none; user-select:none; -webkit-user-select:none}
+  body.drag-mode .tile-link{pointer-events:none}
+
+  .empty{grid-column:1 / -1; padding:22px 16px; border:1px dashed var(--line); border-radius:18px; color:var(--faint); font-size:12px; text-align:center; line-height:1.8}
+
+  @media (min-width:480px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px} .tile{min-height:126px} }
+  @media (min-width:900px){ .grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+  @media (min-width:1200px){ .grid{grid-template-columns:repeat(7,minmax(0,1fr))} .tile{min-height:134px; padding:14px 10px 12px} }
+  @media (min-width:1500px){ .grid{grid-template-columns:repeat(8,minmax(0,1fr))} }
+
   footer{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; padding-top:15px; border-top:1px solid var(--line); color:var(--faint); font-size:10px}
   footer .stamp{direction:ltr; letter-spacing:.12em; font-weight:750}
-  .own{background:none; border:0; padding:6px 0; color:var(--faint); font:inherit; font-size:10px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
-  body.owner .own{color:var(--green); font-weight:700}
+  .foot-note{font-size:10px; color:var(--faint)}
 
   /* ===== زر الإضافة ===== */
-  .addbar{position:fixed; inset-inline:0; bottom:0; z-index:30; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 62%, var(--addbar-fade))}
+  .addbar{position:fixed; inset-inline:0; bottom:0; z-index:30; display:none; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 62%, var(--addbar-fade))}
+  body.edit .addbar{display:block}
   .addbar-inner{width:100%; max-width:620px; margin-inline:auto}
   .add-btn{display:flex; width:100%; align-items:center; justify-content:center; gap:8px; min-height:52px; border:0; border-radius:16px; background:var(--brand); color:#fff; font:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 10px 26px rgba(20,70,50,.28)}
   .add-btn:hover{filter:brightness(1.06)}
@@ -202,17 +239,8 @@
   .toast span{max-width:min(100% - 32px,520px); padding:10px 16px; border-radius:999px; background:var(--toast-bg); color:var(--toast-ink); font-size:12px; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.3)}
 
   /* ===== الشاشات ===== */
-  @media (min-width:620px){
-    .list{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .card{min-height:88px; padding-inline:18px}
-    .name{font-size:14.5px}
-    .icon-box{flex-basis:48px; width:48px; height:48px}
-  }
   @media (min-width:1040px){
-    .list{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-    .card{min-height:104px}
     .section-title{font-size:12.5px}
-    .name{font-size:15px}
     .addbar{background:none; padding-bottom:26px}
     .addbar-inner{width:auto; display:flex; justify-content:center}
     .add-btn{width:auto; padding-inline:26px; border-radius:999px; box-shadow:0 14px 34px rgba(20,70,50,.34)}
@@ -223,15 +251,28 @@
   }
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms !important; scroll-behavior:auto !important}}
 
-  /* ===== صف المفتاح (بيبان بس لما يدوس عليه) ===== */
-  .keyrow{display:flex; align-items:center; gap:8px; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:13px; background:var(--card); flex-wrap:wrap}
-  .keyrow[hidden]{display:none}
-  .keyrow label{font-size:11px; font-weight:750; color:var(--muted)}
-  .keyrow input{flex:1 1 220px; min-width:0; min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--field-bg); color:var(--ink); font:inherit; font-size:12px}
-  .keyrow input:focus{outline:none; border-color:var(--line-soft); box-shadow:0 0 0 3px rgba(92,193,150,.16)}
-  .keyrow button{min-height:38px; padding:0 14px; border-radius:10px; font:inherit; font-size:12px; font-weight:750; cursor:pointer}
-  .keyrow .k-save{border:0; background:var(--brand); color:#fff}
-  .keyrow .k-cancel{border:1px solid var(--line); background:var(--seg-bg); color:var(--seg-ink)}
+
+  /* ===== زرار التعديل ===== */
+  .edit-btn{
+    display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 13px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted);
+    font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease, color .16s ease, background .16s ease, filter .16s ease;
+  }
+  .edit-btn svg{width:14px; height:14px}
+  .edit-btn:hover{border-color:var(--line-soft); color:var(--ink)}
+  .edit-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+  body.edit .edit-btn{background:var(--brand); border-color:transparent; color:#fff}
+  body.edit .edit-btn:hover{color:#fff; filter:brightness(1.07)}
+
+  /* ===== الوضع اللي بيتسحب فيه ===== */
+  .tile-ghost{
+    position:fixed; z-index:90; margin:0; pointer-events:none; will-change:transform;
+    border-radius:20px; opacity:.98; box-shadow:0 28px 60px rgba(0,0,0,.55);
+    transform:translate3d(0,0,0) scale(1.06); transition:none;
+  }
+  .tile-src{opacity:.3; border-style:dashed}
+  .tile-ghost .tile-del{display:none}
 
   /* ===== زرار الوضع ===== */
   .theme-btn .ico-sun{display:none}
@@ -246,6 +287,10 @@
     <span class="brand"><span class="brand-mark">Z</span> ZIO / LINKS</span>
     <span class="top-right">
       <span class="live"><span class="live-dot"></span> بيتحدّث لوحده</span>
+      <button class="edit-btn" id="edit-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        <span class="edit-label">تعديل</span>
+      </button>
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="غيّر الوضع">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
@@ -270,7 +315,7 @@
       <h2 class="section-title">تقارير وملفات</h2>
       <span class="section-count" id="reports-count"></span>
     </div>
-    <div class="list" id="reports"></div>
+    <div class="grid" id="reports"></div>
   </section>
 
   <section class="section">
@@ -278,20 +323,13 @@
       <h2 class="section-title">روابط</h2>
       <span class="section-count" id="links-count"></span>
     </div>
-    <div class="list" id="links"></div>
+    <div class="grid" id="links"></div>
   </section>
 
   <footer>
     <span class="stamp" id="stamp">ZIO</span>
-    <button class="own" id="own" type="button">دخول المالك</button>
+    <span class="foot-note">اضغط «تعديل» لو عايز تغيّر حاجة</span>
   </footer>
-
-  <div class="keyrow" id="keyrow" hidden>
-    <label for="f-key">مفتاح التعديل</label>
-    <input id="f-key" type="text" dir="ltr" placeholder="ziohub_…" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button class="k-save" id="key-save" type="button">حفظ</button>
-    <button class="k-cancel" id="key-cancel" type="button">إلغاء</button>
-  </div>
 </div>
 
 <div class="addbar">
@@ -370,11 +408,12 @@
   };
   var ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-  var state = { items: [], kind: "link", busy: false, key: "" };
+  var state = { items: [], kind: "link", busy: false };
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261225-0057";
+  var BUILD = "20261225-0315";
+  var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
   function applyTheme(t){
@@ -396,18 +435,6 @@
     try { localStorage.setItem("zio_hub_theme", t); } catch(e){}
     applyTheme(t);
   }
-
-  /* ---------- المفتاح: يتخزن على الجهاز، مفيش كتابة كل مرة ---------- */
-  function bootKey(){
-    var m = location.hash.match(/[#&]k=([A-Za-z0-9_-]{16,})/);
-    if (m) {
-      try { localStorage.setItem("zio_hub_key", m[1]); } catch(e){}
-      try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
-    }
-    state.key = getKey();
-    document.body.classList.toggle("owner", !!state.key);
-  }
-  function getKey(){ try { return localStorage.getItem("zio_hub_key") || ""; } catch(e){ return ""; } }
 
   function rpc(fn, body){
     return fetch(CFG.url + "/rest/v1/rpc/" + fn, {
@@ -449,25 +476,22 @@
     return ICONS[t] ? t : "globe";
   }
 
-  function card(it){
+  function tile(it){
     var ic = iconFor(it);
     var chips = [];
-    if (it.kind === "report") chips.push('<span class="chip">تقرير</span>');
-    if (it.created_at) chips.push('<span class="chip date">' + esc(fmtDate(it.created_at)) + "</span>");
+    if (it.kind === "report") chips.push('<span class="chip kind">تقرير</span>');
+    if (it.created_at) chips.push('<span class="chip date">' + esc(fmtDate(it.created_at)) + '</span>');
     if (it.by_agent) chips.push('<span class="chip agent">من إنستنكت</span>');
 
     var url = it.url || "#";
     var ext = /^https?:/i.test(url);
-    return '<div class="card" data-icon="' + ic + '" data-id="' + esc(it.id) + '">' +
-      '<a class="card-link" href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' aria-label="' + esc(it.title) + '"></a>' +
-      '<span class="icon-box">' + (ICONS[ic] || ICONS.globe) + '</span>' +
-      '<span class="copy">' +
-        '<span class="name">' + esc(it.title) + '</span>' +
-        (it.note ? '<span class="hint">' + esc(it.note) + '</span>' : "") +
-        (chips.length ? '<span class="meta">' + chips.join("") + '</span>' : "") +
-      '</span>' +
-      '<span class="arrow">' + ARROW + '</span>' +
-      '<button class="del" type="button" data-del="' + esc(it.id) + '" aria-label="امسح">✕</button>' +
+    return '<div class="tile" data-icon="' + ic + '" data-id="' + esc(it.id) + '">' +
+      '<a class="tile-link" href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ' aria-label="' + esc(it.title + (it.note ? " — " + it.note : "")) + '"></a>' +
+      '<span class="tile-icon">' + (ICONS[ic] || ICONS.globe) + '</span>' +
+      '<span class="tile-name">' + esc(it.title) + '</span>' +
+      (it.note ? '<span class="tile-note">' + esc(it.note) + '</span>' : "") +
+      (chips.length ? '<span class="tile-meta">' + chips.join("") + '</span>' : "") +
+      '<button class="tile-del" type="button" data-del="' + esc(it.id) + '" aria-label="امسح">✕</button>' +
     '</div>';
   }
 
@@ -479,10 +503,10 @@
     var lEl = document.getElementById("links");
 
     rEl.innerHTML = reports.length
-      ? reports.map(card).join("")
+      ? reports.map(tile).join("")
       : '<div class="empty">مفيش تقارير لسه. أي تقرير مهم هيظهر هنا.</div>';
     lEl.innerHTML = links.length
-      ? links.map(card).join("")
+      ? links.map(tile).join("")
       : '<div class="empty">مفيش روابط لسه — زوّد اللي انت عايزه.</div>';
 
     document.getElementById("reports-count").textContent = reports.length ? String(reports.length) : "";
@@ -499,9 +523,10 @@
 
   /* مش بنعيد الرسم لو الشيت مفتوح أو في زرار مسح مستني تأكيد — عشان مفيش حاجة تقاطعه */
   function canRenderNow(){
+    if (dragState.active) return false;
     var sh = document.getElementById("sheet");
     if (sh && sh.hasAttribute("open")) return false;
-    if (document.querySelector('.del[data-armed="1"]')) return false;
+    if (document.querySelector('.tile-del[data-armed="1"]')) return false;
     return true;
   }
   function flushPending(){
@@ -532,12 +557,14 @@
   }
 
   /* ---------- التحديث لوحده ---------- */
-  function poll(){
+  function refresh(){
     if (document.hidden) return;
+    if (dragState.active) return;
+    if (Date.now() < orderHoldUntil) return;
     load();
   }
-  setInterval(poll, POLL_MS);
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+  setInterval(refresh, POLL_MS);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) refresh(); });
 
   /* ---------- لو نزل نسخة جديدة من الصفحة، نعمل ريفريش لوحدنا ---------- */
   var RELOAD_GUARD = "zio_hub_reloaded";
@@ -577,7 +604,6 @@
 
   /* ---------- إضافة ---------- */
   function openSheet(){
-    if (!state.key) { toast("الكتابة محتاجة مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     document.getElementById("sheet").setAttribute("open", "");
     document.getElementById("f-err").textContent = "";
     setTimeout(function(){ document.getElementById("f-title").focus(); }, 120);
@@ -613,7 +639,6 @@
     errEl.textContent = "";
 
     rpc("hub_add", {
-      p_key: state.key,
       p_title: title,
       p_url: url,
       p_note: note || null,
@@ -640,7 +665,6 @@
 
   /* ---------- مسح ---------- */
   function del(id, btn){
-    if (!state.key) { toast("المسح محتاج مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     if (btn.getAttribute("data-armed") !== "1") {
       btn.setAttribute("data-armed", "1");
       btn.textContent = "امسح؟";
@@ -652,7 +676,7 @@
       return;
     }
     btn.disabled = true;
-    rpc("hub_delete", { p_key: state.key, p_id: id }).then(function(){
+    rpc("hub_delete", { p_id: id }).then(function(){
       state.items = state.items.filter(function(i){ return i.id !== id; });
       dataSig = sigOf(state.items);
       render();
@@ -666,47 +690,188 @@
     });
   }
 
-  /* المفتاح: بيتقرا من الجهاز أو من لينك الـ#k= — من غير أي سؤال.
-     ولو مش موجود، فيه سطر صغير في الآخر يتحط فيه لو حبيت. */
-  function ownLabel(){
-    var b = document.getElementById("own");
-    if (!b) return;
-    b.textContent = state.key ? "المفتاح على الجهاز" : "دخول المالك";
-    b.title = state.key ? "امسح المفتاح من الجهاز" : "مفتاح التعديل";
+  /* ---------- وضع التعديل ---------- */
+  function applyEdit(on){
+    document.body.classList.toggle("edit", !!on);
+    var b = document.getElementById("edit-toggle");
+    if (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("title", on ? "اقفل التعديل" : "عدّل الصفحة");
+      b.setAttribute("aria-label", on ? "اقفل التعديل" : "عدّل الصفحة");
+      var l = b.querySelector(".edit-label");
+      if (l) l.textContent = on ? "خلصت" : "تعديل";
+    }
+    if (!on) { closeSheet(); }
   }
-  function showKeyEntry(){
-    var row = document.getElementById("keyrow");
-    if (!row) return;
-    row.hidden = false;
-    var inp = document.getElementById("f-key");
-    inp.value = "";
-    setTimeout(function(){ try { inp.focus(); } catch(e){} }, 60);
+  function toggleEdit(){
+    var on = !document.body.classList.contains("edit");
+    applyEdit(on);
+    toast(on ? "وضع التعديل شغال — اسحب وارتّب" : "خرجت من التعديل");
   }
-  function hideKeyEntry(){
-    var row = document.getElementById("keyrow");
-    if (row) row.hidden = true;
+
+  /* ---------- ترتيب البرامج بالسحب ---------- */
+  var dragState = { tile:null, grid:null, active:false, touch:false, sx:0, sy:0, cx:0, cy:0,
+                    pid:null, timer:null, ghost:null, raf:0, lastX:0, lastY:0, suppress:false };
+
+  function dragReset(){
+    clearTimeout(dragState.timer);
+    if (dragState.raf) { cancelAnimationFrame(dragState.raf); dragState.raf = 0; }
+    if (dragState.ghost && dragState.ghost.parentNode) dragState.ghost.parentNode.removeChild(dragState.ghost);
+    if (dragState.tile) dragState.tile.classList.remove("tile-src");
+    document.body.classList.remove("drag-mode");
+    dragState.timer = null; dragState.ghost = null;
+    dragState.tile = null; dragState.grid = null;
+    dragState.active = false; dragState.pid = null;
   }
-  function saveKey(){
-    var inp = document.getElementById("f-key");
-    var v = (inp.value || "").trim();
-    if (!v) { hideKeyEntry(); return; }
-    if (v.length < 16) { toast("المفتاح قصير"); return; }
-    try { localStorage.setItem("zio_hub_key", v); } catch(e){}
-    state.key = v;
-    document.body.classList.add("owner");
-    inp.value = "";
-    hideKeyEntry();
-    ownLabel();
-    toast("التعديل شغال على الجهاز ده");
+
+  function dragArm(e){
+    if (!document.body.classList.contains("edit")) return;      /* السحب في وضع التعديل بس */
+    if (e.button !== undefined && e.button > 0) return;
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (el.closest(".tile-del")) return;                        /* زرار المسح له شغله */
+    var t = el.closest(".tile");
+    if (!t) return;
+    dragState.tile = t;
+    dragState.grid = t.parentElement;
+    dragState.sx = e.clientX; dragState.sy = e.clientY;
+    dragState.cx = e.clientX; dragState.cy = e.clientY;
+    dragState.pid = e.pointerId;
+    dragState.touch = !!e.pointerType && e.pointerType !== "mouse";
+    dragState.active = false;
+    clearTimeout(dragState.timer);
+    if (dragState.touch) dragState.timer = setTimeout(function(){ dragLift(e); }, 170);
   }
-  function clearKey(){
-    try { localStorage.removeItem("zio_hub_key"); } catch(e){}
-    state.key = "";
-    document.body.classList.remove("owner");
-    hideKeyEntry();
-    ownLabel();
-    toast("اتشال من الجهاز");
+
+  function dragLift(e){
+    clearTimeout(dragState.timer);
+    if (!dragState.tile || dragState.active) return;
+    var t = dragState.tile;
+    var r = t.getBoundingClientRect();
+    var g = t.cloneNode(true);
+    g.classList.add("tile-ghost");
+    g.removeAttribute("data-id");
+    g.style.width = r.width + "px";
+    g.style.height = r.height + "px";
+    g.style.left = r.left + "px";
+    g.style.top = r.top + "px";
+    document.body.appendChild(g);
+    dragState.ghost = g;
+    dragState.active = true;
+    dragState.lastX = dragState.sx; dragState.lastY = dragState.sy;
+    t.classList.add("tile-src");
+    document.body.classList.add("drag-mode");
+    try { t.setPointerCapture(dragState.pid); } catch(err){}
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch(err){} }
   }
+
+  function dragMove(e){
+    if (!dragState.tile) return;
+    dragState.cx = e.clientX; dragState.cy = e.clientY;
+    if (!dragState.active) {
+      var dx = e.clientX - dragState.sx, dy = e.clientY - dragState.sy;
+      if (dragState.touch) {
+        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) dragReset();  /* سكرول عادي */
+        return;
+      }
+      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+      dragLift(e);
+      if (!dragState.active) return;
+    }
+    if (e.cancelable) e.preventDefault();
+    if (!dragState.raf) dragState.raf = requestAnimationFrame(dragFrame);
+  }
+
+  function dragFrame(){
+    dragState.raf = 0;
+    if (!dragState.active) return;
+    var dx = dragState.cx - dragState.sx, dy = dragState.cy - dragState.sy;
+    if (dragState.ghost) dragState.ghost.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(1.06)";
+    if (Math.abs(dragState.cx - dragState.lastX) > 4 || Math.abs(dragState.cy - dragState.lastY) > 4) {
+      dragState.lastX = dragState.cx; dragState.lastY = dragState.cy;
+      dragPlace(dragState.cx, dragState.cy);
+    }
+  }
+
+  function dragPlace(x, y){
+    var grid = dragState.grid;
+    if (!grid) return;
+    var tiles = [].slice.call(grid.querySelectorAll(".tile")).filter(function(t){ return t !== dragState.tile; });
+    if (!tiles.length) return;
+    var best = null, bestRect = null, bestD = Infinity;
+    for (var i = 0; i < tiles.length; i++) {
+      var r = tiles[i].getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var d = (cx - x) * (cx - x) + (cy - y) * (cy - y);
+      if (d < bestD) { bestD = d; best = tiles[i]; bestRect = r; }
+    }
+    if (!best) return;
+    var before;
+    if (y < bestRect.top) before = true;
+    else if (y > bestRect.bottom) before = false;
+    else before = x > bestRect.left + bestRect.width / 2;         /* من اليمين للشمال */
+    var next = before ? best : best.nextElementSibling;
+    if (next === dragState.tile) return;
+    if (next) grid.insertBefore(dragState.tile, next);
+    else grid.appendChild(dragState.tile);
+  }
+
+  function dragDrop(){
+    if (!dragState.tile) return;
+    var moved = dragState.active;
+    var t = dragState.tile, pid = dragState.pid;
+    try { if (t.releasePointerCapture && pid != null) t.releasePointerCapture(pid); } catch(err){}
+    dragReset();
+    if (moved) {
+      dragState.suppress = true;
+      setTimeout(function(){ dragState.suppress = false; }, 350);
+      saveOrder();
+    }
+  }
+
+  function currentOrderIds(){
+    var ids = [];
+    ["reports", "links"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      [].forEach.call(el.querySelectorAll(".tile"), function(t){ ids.push(t.getAttribute("data-id")); });
+    });
+    return ids;
+  }
+
+  function saveOrder(){
+    var ids = currentOrderIds();
+    if (!ids.length) return;
+    var byId = {}, next = [];
+    state.items.forEach(function(i){ byId[i.id] = i; });
+    ids.forEach(function(id){ if (byId[id]) { next.push(byId[id]); delete byId[id]; } });
+    state.items.forEach(function(i){ if (byId[i.id]) next.push(i); });
+    state.items = next;
+    dataSig = sigOf(state.items);                 /* الـ poll ميعيدش الرسم بعد الحفظ */
+    orderHoldUntil = Date.now() + 6000;
+    rpc("hub_reorder", { p_ids: ids }).then(function(){
+      orderHoldUntil = Date.now() + 2500;
+    }).catch(function(){
+      toast("الترتيب مش اتحفظ — جرّب تاني");
+      dataSig = null;
+      orderHoldUntil = 0;
+      load();
+    });
+  }
+
+  document.addEventListener("pointerdown", dragArm, { passive: true });
+  document.addEventListener("pointermove", dragMove, { passive: false });
+  document.addEventListener("pointerup", dragDrop);
+  document.addEventListener("pointercancel", dragDrop);
+  document.addEventListener("touchmove", function(e){
+    if (dragState.active && e.cancelable) e.preventDefault();     /* مفيش سكرول وانت بتسحب */
+  }, { passive: false });
+  document.addEventListener("dragstart", function(e){
+    if (e.target && e.target.closest && e.target.closest(".tile")) e.preventDefault();
+  });
+  document.addEventListener("click", function(e){
+    if (dragState.suppress) { e.preventDefault(); e.stopPropagation(); dragState.suppress = false; }
+  }, true);
 
   /* ---------- أحداث ---------- */
   document.addEventListener("click", function(e){
@@ -719,19 +884,15 @@
     if (seg) { pickKind(seg.getAttribute("data-kind")); return; }
     if (t.id === "add-open") { openSheet(); return; }
     if (t.id === "f-save") { save(); return; }
-    if (t.id === "own") { if (state.key) { clearKey(); } else { showKeyEntry(); } return; }
-    if (t.id === "key-save") { saveKey(); return; }
-    if (t.id === "key-cancel") { hideKeyEntry(); return; }
+    if (t.closest("#edit-toggle")) { toggleEdit(); return; }
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { closeSheet(); hideKeyEntry(); }
-    if (e.key === "Enter" && e.target && e.target.id === "f-key") { e.preventDefault(); saveKey(); }
+    if (e.key === "Escape") closeSheet();
   });
 
   applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
-  bootKey();
-  ownLabel();
+  applyEdit(false);
   render();
   load();
 })();
