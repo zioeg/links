@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0315">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0318">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,7 +94,7 @@
   .wrap{width:100%; max-width:1700px; margin-inline:auto; padding:clamp(18px,2.2vw,36px) clamp(16px,3vw,44px) 44px}
   body.edit .wrap{padding-bottom:128px}
   .topline{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:clamp(20px,2.4vw,34px)}
-  .brand{display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.15em; direction:ltr}
+  .brand{display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.15em; direction:ltr; white-space:nowrap}
   .brand-mark{display:grid; width:30px; height:30px; place-items:center; border-radius:10px; background:var(--brand); color:#fff; font-size:12px; letter-spacing:-.06em}
   .top-right{display:inline-flex; align-items:center; gap:10px}
   .live{display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; white-space:nowrap}
@@ -236,6 +236,7 @@
   /* ===== رسالة قصيرة ===== */
   .toast{position:fixed; inset-inline:0; bottom:84px; z-index:50; display:flex; justify-content:center; pointer-events:none; opacity:0; transition:opacity .2s ease}
   .toast.show{opacity:1}
+  body.edit .toast{bottom:150px}
   .toast span{max-width:min(100% - 32px,520px); padding:10px 16px; border-radius:999px; background:var(--toast-bg); color:var(--toast-ink); font-size:12px; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.3)}
 
   /* ===== الشاشات ===== */
@@ -251,6 +252,16 @@
   }
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms !important; scroll-behavior:auto !important}}
 
+
+  @media (max-width:560px){
+    .live-txt{display:none}
+    .topline{gap:8px}
+    .top-right{gap:7px}
+    .brand{font-size:11px; letter-spacing:.1em}
+    .brand-mark{width:27px; height:27px}
+    .edit-btn{padding:0 11px; font-size:11px}
+    .theme-btn{padding:0 10px}
+  }
 
   /* ===== زرار التعديل ===== */
   .edit-btn{
@@ -286,7 +297,7 @@
   <div class="topline">
     <span class="brand"><span class="brand-mark">Z</span> ZIO / LINKS</span>
     <span class="top-right">
-      <span class="live"><span class="live-dot"></span> بيتحدّث لوحده</span>
+      <span class="live"><span class="live-dot"></span><span class="live-txt">بيتحدّث لوحده</span></span>
       <button class="edit-btn" id="edit-toggle" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
         <span class="edit-label">تعديل</span>
@@ -412,7 +423,7 @@
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261225-0315";
+  var BUILD = "20261225-0318";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
