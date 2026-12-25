@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0310">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0318">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -91,9 +91,10 @@
   }
 
   /* ===== الإطار: بيملا الشاشة كلها ===== */
-  .wrap{width:100%; max-width:1700px; margin-inline:auto; padding:clamp(18px,2.2vw,36px) clamp(16px,3vw,44px) 128px}
+  .wrap{width:100%; max-width:1700px; margin-inline:auto; padding:clamp(18px,2.2vw,36px) clamp(16px,3vw,44px) 44px}
+  body.edit .wrap{padding-bottom:128px}
   .topline{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:clamp(20px,2.4vw,34px)}
-  .brand{display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.15em; direction:ltr}
+  .brand{display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.15em; direction:ltr; white-space:nowrap}
   .brand-mark{display:grid; width:30px; height:30px; place-items:center; border-radius:10px; background:var(--brand); color:#fff; font-size:12px; letter-spacing:-.06em}
   .top-right{display:inline-flex; align-items:center; gap:10px}
   .live{display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; white-space:nowrap}
@@ -176,11 +177,11 @@
     width:24px; height:24px; border:1px solid var(--del-line); border-radius:9px; background:var(--del-bg);
     color:var(--del-ink); font-size:11px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent;
   }
-  body.owner .tile-del{display:grid}
+  body.edit .tile-del{display:grid}
   .tile-del:hover{color:var(--danger); border-color:var(--danger-line)}
   .tile-del[data-armed="1"]{width:auto; min-width:24px; padding:0 6px; background:var(--danger-bg); border-color:var(--danger-line); color:var(--danger); font-size:9px; font-weight:800}
   @media (pointer:coarse){ .tile-del{width:28px; height:28px; border-radius:10px} }
-  body.owner .tile{cursor:grab}
+  body.edit .tile{cursor:grab}
   .tile.dragging{
     transform:scale(1.06); z-index:20; cursor:grabbing; border-color:var(--green);
     box-shadow:0 20px 44px rgba(0,0,0,.45); opacity:.96;
@@ -198,11 +199,11 @@
 
   footer{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; padding-top:15px; border-top:1px solid var(--line); color:var(--faint); font-size:10px}
   footer .stamp{direction:ltr; letter-spacing:.12em; font-weight:750}
-  .own{background:none; border:0; padding:6px 0; color:var(--faint); font:inherit; font-size:10px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
-  body.owner .own{color:var(--green); font-weight:700}
+  .foot-note{font-size:10px; color:var(--faint)}
 
   /* ===== زر الإضافة ===== */
-  .addbar{position:fixed; inset-inline:0; bottom:0; z-index:30; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 62%, var(--addbar-fade))}
+  .addbar{position:fixed; inset-inline:0; bottom:0; z-index:30; display:none; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 62%, var(--addbar-fade))}
+  body.edit .addbar{display:block}
   .addbar-inner{width:100%; max-width:620px; margin-inline:auto}
   .add-btn{display:flex; width:100%; align-items:center; justify-content:center; gap:8px; min-height:52px; border:0; border-radius:16px; background:var(--brand); color:#fff; font:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 10px 26px rgba(20,70,50,.28)}
   .add-btn:hover{filter:brightness(1.06)}
@@ -235,6 +236,7 @@
   /* ===== رسالة قصيرة ===== */
   .toast{position:fixed; inset-inline:0; bottom:84px; z-index:50; display:flex; justify-content:center; pointer-events:none; opacity:0; transition:opacity .2s ease}
   .toast.show{opacity:1}
+  body.edit .toast{bottom:150px}
   .toast span{max-width:min(100% - 32px,520px); padding:10px 16px; border-radius:999px; background:var(--toast-bg); color:var(--toast-ink); font-size:12px; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.3)}
 
   /* ===== الشاشات ===== */
@@ -251,61 +253,37 @@
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms !important; scroll-behavior:auto !important}}
 
 
-  /* ===== التسعير ===== */
-  .price-range{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:14px}
-  @media (min-width:760px){ .price-range{max-width:660px} }
-  .pr-card{display:flex; flex-direction:column; gap:3px; padding:13px 15px; border:1px solid var(--line); border-radius:18px; background:var(--card)}
-  .pr-card.low{border-color:var(--line-soft)}
-  .pr-k{font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted)}
-  .pr-v{font-size:clamp(19px,4.4vw,25px); font-weight:850; letter-spacing:-.03em; color:var(--ink); line-height:1.25}
-  .pr-v i{font-size:11px; font-weight:700; color:var(--faint); font-style:normal; margin-inline-start:4px; letter-spacing:0}
-  .pr-n{font-size:10.5px; color:var(--muted); line-height:1.55}
-
-  .ptable-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:18px; background:var(--card)}
-  .ptable{width:100%; border-collapse:collapse; font-size:12.5px}
-  .ptable th{text-align:start; padding:11px 13px; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted); border-bottom:1px solid var(--line); white-space:nowrap}
-  .ptable td{padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top}
-  .ptable tr:last-child td{border-bottom:0}
-  .ptable td.p-label{font-weight:750; color:var(--ink)}
-  .ptable td.p-price{white-space:nowrap; font-weight:800; color:var(--ink)}
-  .ptable td.p-price i{font-style:normal; font-size:10px; color:var(--faint); margin-inline-start:3px; font-weight:600}
-  .ptable td.p-note{color:var(--muted); font-size:11.5px; line-height:1.6}
-  .ptable td.p-empty{color:var(--faint); text-align:center; padding:20px}
-
-  .pv{display:inline-block; max-width:100%; padding:1px 4px; margin:-1px -4px; border-radius:7px; cursor:text; transition:background .12s ease}
-  body.owner .pv[data-row]:hover{background:var(--chip-bg)}
-  .pv.num{direction:ltr; unicode-bidi:plaintext}
-  .pv:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
-  .p-edit{width:100%; min-width:64px; padding:3px 7px; border:1px solid var(--line-soft); border-radius:8px; background:var(--field-bg); color:var(--ink); font:inherit; font-size:12.5px}
-  .p-edit:focus{outline:none; box-shadow:0 0 0 3px rgba(92,193,150,.18)}
-  .p-edit.num{direction:ltr}
-
-  .pnote{margin-top:12px; display:flex; flex-direction:column; gap:6px}
-  .pnote label{font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted)}
-  .pnote textarea{width:100%; min-height:66px; resize:vertical; padding:11px 13px; border:1px solid var(--line); border-radius:15px; background:var(--card); color:var(--ink); font:inherit; font-size:12.5px; line-height:1.75}
-  .pnote textarea:focus{outline:none; border-color:var(--line-soft); box-shadow:0 0 0 3px rgba(92,193,150,.16)}
-  .pnote textarea::placeholder{color:var(--faint)}
-  .pnote textarea[readonly]{opacity:.9}
-
-  @media (max-width:640px){
-    .ptable-wrap{overflow:visible; border:0; background:none; border-radius:0}
-    .ptable thead{display:none}
-    .ptable, .ptable tbody, .ptable tr, .ptable td{display:block; width:100%}
-    .ptable tr{padding:11px 13px; margin-bottom:8px; border:1px solid var(--line); border-radius:16px; background:var(--card)}
-    .ptable td{padding:0; border:0}
-    .ptable td.p-price{margin-top:5px; font-size:13px}
-    .ptable td.p-note{margin-top:3px}
+  @media (max-width:560px){
+    .live-txt{display:none}
+    .topline{gap:8px}
+    .top-right{gap:7px}
+    .brand{font-size:11px; letter-spacing:.1em}
+    .brand-mark{width:27px; height:27px}
+    .edit-btn{padding:0 11px; font-size:11px}
+    .theme-btn{padding:0 10px}
   }
 
-  /* ===== صف المفتاح (بيبان بس لما يدوس عليه) ===== */
-  .keyrow{display:flex; align-items:center; gap:8px; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:13px; background:var(--card); flex-wrap:wrap}
-  .keyrow[hidden]{display:none}
-  .keyrow label{font-size:11px; font-weight:750; color:var(--muted)}
-  .keyrow input{flex:1 1 220px; min-width:0; min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--field-bg); color:var(--ink); font:inherit; font-size:12px}
-  .keyrow input:focus{outline:none; border-color:var(--line-soft); box-shadow:0 0 0 3px rgba(92,193,150,.16)}
-  .keyrow button{min-height:38px; padding:0 14px; border-radius:10px; font:inherit; font-size:12px; font-weight:750; cursor:pointer}
-  .keyrow .k-save{border:0; background:var(--brand); color:#fff}
-  .keyrow .k-cancel{border:1px solid var(--line); background:var(--seg-bg); color:var(--seg-ink)}
+  /* ===== زرار التعديل ===== */
+  .edit-btn{
+    display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 13px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted);
+    font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease, color .16s ease, background .16s ease, filter .16s ease;
+  }
+  .edit-btn svg{width:14px; height:14px}
+  .edit-btn:hover{border-color:var(--line-soft); color:var(--ink)}
+  .edit-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+  body.edit .edit-btn{background:var(--brand); border-color:transparent; color:#fff}
+  body.edit .edit-btn:hover{color:#fff; filter:brightness(1.07)}
+
+  /* ===== الوضع اللي بيتسحب فيه ===== */
+  .tile-ghost{
+    position:fixed; z-index:90; margin:0; pointer-events:none; will-change:transform;
+    border-radius:20px; opacity:.98; box-shadow:0 28px 60px rgba(0,0,0,.55);
+    transform:translate3d(0,0,0) scale(1.06); transition:none;
+  }
+  .tile-src{opacity:.3; border-style:dashed}
+  .tile-ghost .tile-del{display:none}
 
   /* ===== زرار الوضع ===== */
   .theme-btn .ico-sun{display:none}
@@ -319,7 +297,11 @@
   <div class="topline">
     <span class="brand"><span class="brand-mark">Z</span> ZIO / LINKS</span>
     <span class="top-right">
-      <span class="live"><span class="live-dot"></span> بيتحدّث لوحده</span>
+      <span class="live"><span class="live-dot"></span><span class="live-txt">بيتحدّث لوحده</span></span>
+      <button class="edit-btn" id="edit-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        <span class="edit-label">تعديل</span>
+      </button>
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="غيّر الوضع">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
@@ -355,35 +337,10 @@
     <div class="grid" id="links"></div>
   </section>
 
-  <section class="section" id="pricing-section">
-    <div class="section-head">
-      <h2 class="section-title">التسعير</h2>
-      <span class="section-count" id="pricing-count"></span>
-    </div>
-    <div class="price-range" id="price-range"></div>
-    <div class="ptable-wrap">
-      <table class="ptable">
-        <thead><tr><th>البند</th><th>السعر</th><th>ليه</th></tr></thead>
-        <tbody id="ptable-body"></tbody>
-      </table>
-    </div>
-    <div class="pnote">
-      <label for="pr-note">ملاحظتك عن السعر</label>
-      <textarea id="pr-note" rows="2" placeholder="اكتب اللي عايز تقوله عن السعر…"></textarea>
-    </div>
-  </section>
-
   <footer>
     <span class="stamp" id="stamp">ZIO</span>
-    <button class="own" id="own" type="button">دخول المالك</button>
+    <span class="foot-note">اضغط «تعديل» لو عايز تغيّر حاجة</span>
   </footer>
-
-  <div class="keyrow" id="keyrow" hidden>
-    <label for="f-key">مفتاح التعديل</label>
-    <input id="f-key" type="text" dir="ltr" placeholder="ziohub_…" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button class="k-save" id="key-save" type="button">حفظ</button>
-    <button class="k-cancel" id="key-cancel" type="button">إلغاء</button>
-  </div>
 </div>
 
 <div class="addbar">
@@ -462,11 +419,11 @@
   };
   var ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-  var state = { items: [], kind: "link", busy: false, key: "" };
+  var state = { items: [], kind: "link", busy: false };
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261225-0310";
+  var BUILD = "20261225-0318";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
@@ -489,18 +446,6 @@
     try { localStorage.setItem("zio_hub_theme", t); } catch(e){}
     applyTheme(t);
   }
-
-  /* ---------- المفتاح: يتخزن على الجهاز، مفيش كتابة كل مرة ---------- */
-  function bootKey(){
-    var m = location.hash.match(/[#&]k=([A-Za-z0-9_-]{16,})/);
-    if (m) {
-      try { localStorage.setItem("zio_hub_key", m[1]); } catch(e){}
-      try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
-    }
-    state.key = getKey();
-    document.body.classList.toggle("owner", !!state.key);
-  }
-  function getKey(){ try { return localStorage.getItem("zio_hub_key") || ""; } catch(e){ return ""; } }
 
   function rpc(fn, body){
     return fetch(CFG.url + "/rest/v1/rpc/" + fn, {
@@ -628,7 +573,6 @@
     if (dragState.active) return;
     if (Date.now() < orderHoldUntil) return;
     load();
-    loadPricing();
   }
   setInterval(refresh, POLL_MS);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refresh(); });
@@ -671,7 +615,6 @@
 
   /* ---------- إضافة ---------- */
   function openSheet(){
-    if (!state.key) { toast("الكتابة محتاجة مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     document.getElementById("sheet").setAttribute("open", "");
     document.getElementById("f-err").textContent = "";
     setTimeout(function(){ document.getElementById("f-title").focus(); }, 120);
@@ -707,7 +650,6 @@
     errEl.textContent = "";
 
     rpc("hub_add", {
-      p_key: state.key,
       p_title: title,
       p_url: url,
       p_note: note || null,
@@ -734,7 +676,6 @@
 
   /* ---------- مسح ---------- */
   function del(id, btn){
-    if (!state.key) { toast("المسح محتاج مفتاح التعديل — افتح لينك المفتاح اللي فيه #k="); return; }
     if (btn.getAttribute("data-armed") !== "1") {
       btn.setAttribute("data-armed", "1");
       btn.textContent = "امسح؟";
@@ -746,7 +687,7 @@
       return;
     }
     btn.disabled = true;
-    rpc("hub_delete", { p_key: state.key, p_id: id }).then(function(){
+    rpc("hub_delete", { p_id: id }).then(function(){
       state.items = state.items.filter(function(i){ return i.id !== id; });
       dataSig = sigOf(state.items);
       render();
@@ -760,104 +701,107 @@
     });
   }
 
-  /* المفتاح: بيتقرا من الجهاز أو من لينك الـ#k= — من غير أي سؤال.
-     ولو مش موجود، فيه سطر صغير في الآخر يتحط فيه لو حبيت. */
-  function ownLabel(){
-    var b = document.getElementById("own");
-    if (!b) return;
-    b.textContent = state.key ? "المفتاح على الجهاز" : "دخول المالك";
-    b.title = state.key ? "امسح المفتاح من الجهاز" : "مفتاح التعديل";
+  /* ---------- وضع التعديل ---------- */
+  function applyEdit(on){
+    document.body.classList.toggle("edit", !!on);
+    var b = document.getElementById("edit-toggle");
+    if (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("title", on ? "اقفل التعديل" : "عدّل الصفحة");
+      b.setAttribute("aria-label", on ? "اقفل التعديل" : "عدّل الصفحة");
+      var l = b.querySelector(".edit-label");
+      if (l) l.textContent = on ? "خلصت" : "تعديل";
+    }
+    if (!on) { closeSheet(); }
   }
-  function showKeyEntry(){
-    var row = document.getElementById("keyrow");
-    if (!row) return;
-    row.hidden = false;
-    var inp = document.getElementById("f-key");
-    inp.value = "";
-    setTimeout(function(){ try { inp.focus(); } catch(e){} }, 60);
-  }
-  function hideKeyEntry(){
-    var row = document.getElementById("keyrow");
-    if (row) row.hidden = true;
-  }
-  function saveKey(){
-    var inp = document.getElementById("f-key");
-    var v = (inp.value || "").trim();
-    if (!v) { hideKeyEntry(); return; }
-    if (v.length < 16) { toast("المفتاح قصير"); return; }
-    try { localStorage.setItem("zio_hub_key", v); } catch(e){}
-    state.key = v;
-    document.body.classList.add("owner");
-    inp.value = "";
-    hideKeyEntry();
-    ownLabel();
-    renderPricing();
-    toast("التعديل شغال على الجهاز ده");
-  }
-  function clearKey(){
-    try { localStorage.removeItem("zio_hub_key"); } catch(e){}
-    state.key = "";
-    document.body.classList.remove("owner");
-    hideKeyEntry();
-    ownLabel();
-    renderPricing();
-    toast("اتشال من الجهاز");
+  function toggleEdit(){
+    var on = !document.body.classList.contains("edit");
+    applyEdit(on);
+    toast(on ? "وضع التعديل شغال — اسحب وارتّب" : "خرجت من التعديل");
   }
 
   /* ---------- ترتيب البرامج بالسحب ---------- */
-  var dragState = { tile:null, grid:null, id:null, active:false, touch:false, sx:0, sy:0, pid:null, timer:null, suppress:false };
+  var dragState = { tile:null, grid:null, active:false, touch:false, sx:0, sy:0, cx:0, cy:0,
+                    pid:null, timer:null, ghost:null, raf:0, lastX:0, lastY:0, suppress:false };
 
   function dragReset(){
     clearTimeout(dragState.timer);
-    dragState.timer = null; dragState.tile = null; dragState.grid = null;
+    if (dragState.raf) { cancelAnimationFrame(dragState.raf); dragState.raf = 0; }
+    if (dragState.ghost && dragState.ghost.parentNode) dragState.ghost.parentNode.removeChild(dragState.ghost);
+    if (dragState.tile) dragState.tile.classList.remove("tile-src");
+    document.body.classList.remove("drag-mode");
+    dragState.timer = null; dragState.ghost = null;
+    dragState.tile = null; dragState.grid = null;
     dragState.active = false; dragState.pid = null;
   }
 
   function dragArm(e){
-    if (!state.key) return;                       /* الترتيب للمالك بس */
+    if (!document.body.classList.contains("edit")) return;      /* السحب في وضع التعديل بس */
     if (e.button !== undefined && e.button > 0) return;
     var el = e.target;
     if (!el || !el.closest) return;
-    if (el.closest(".tile-del")) return;          /* زرار المسح له شغله */
+    if (el.closest(".tile-del")) return;                        /* زرار المسح له شغله */
     var t = el.closest(".tile");
     if (!t) return;
     dragState.tile = t;
     dragState.grid = t.parentElement;
-    dragState.id = t.getAttribute("data-id");
     dragState.sx = e.clientX; dragState.sy = e.clientY;
+    dragState.cx = e.clientX; dragState.cy = e.clientY;
     dragState.pid = e.pointerId;
     dragState.touch = !!e.pointerType && e.pointerType !== "mouse";
     dragState.active = false;
     clearTimeout(dragState.timer);
-    if (dragState.touch) {
-      dragState.timer = setTimeout(function(){ dragLift(e); }, 260);   /* ضغطة مطولة على الموبايل */
-    }
+    if (dragState.touch) dragState.timer = setTimeout(function(){ dragLift(e); }, 170);
   }
 
   function dragLift(e){
     clearTimeout(dragState.timer);
     if (!dragState.tile || dragState.active) return;
+    var t = dragState.tile;
+    var r = t.getBoundingClientRect();
+    var g = t.cloneNode(true);
+    g.classList.add("tile-ghost");
+    g.removeAttribute("data-id");
+    g.style.width = r.width + "px";
+    g.style.height = r.height + "px";
+    g.style.left = r.left + "px";
+    g.style.top = r.top + "px";
+    document.body.appendChild(g);
+    dragState.ghost = g;
     dragState.active = true;
-    dragState.tile.classList.add("dragging");
+    dragState.lastX = dragState.sx; dragState.lastY = dragState.sy;
+    t.classList.add("tile-src");
     document.body.classList.add("drag-mode");
-    try { dragState.tile.setPointerCapture(dragState.pid); } catch(err){}
+    try { t.setPointerCapture(dragState.pid); } catch(err){}
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch(err){} }
   }
 
   function dragMove(e){
     if (!dragState.tile) return;
-    var dx = e.clientX - dragState.sx, dy = e.clientY - dragState.sy;
+    dragState.cx = e.clientX; dragState.cy = e.clientY;
     if (!dragState.active) {
+      var dx = e.clientX - dragState.sx, dy = e.clientY - dragState.sy;
       if (dragState.touch) {
-        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) dragReset();      /* سكرول عادي، مش سحب */
+        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) dragReset();  /* سكرول عادي */
         return;
       }
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
       dragLift(e);
       if (!dragState.active) return;
     }
     if (e.cancelable) e.preventDefault();
-    dragPlace(e.clientX, e.clientY);
+    if (!dragState.raf) dragState.raf = requestAnimationFrame(dragFrame);
+  }
+
+  function dragFrame(){
+    dragState.raf = 0;
+    if (!dragState.active) return;
+    var dx = dragState.cx - dragState.sx, dy = dragState.cy - dragState.sy;
+    if (dragState.ghost) dragState.ghost.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(1.06)";
+    if (Math.abs(dragState.cx - dragState.lastX) > 4 || Math.abs(dragState.cy - dragState.lastY) > 4) {
+      dragState.lastX = dragState.cx; dragState.lastY = dragState.cy;
+      dragPlace(dragState.cx, dragState.cy);
+    }
   }
 
   function dragPlace(x, y){
@@ -876,7 +820,7 @@
     var before;
     if (y < bestRect.top) before = true;
     else if (y > bestRect.bottom) before = false;
-    else before = x > bestRect.left + bestRect.width / 2;            /* من اليمين للشمال */
+    else before = x > bestRect.left + bestRect.width / 2;         /* من اليمين للشمال */
     var next = before ? best : best.nextElementSibling;
     if (next === dragState.tile) return;
     if (next) grid.insertBefore(dragState.tile, next);
@@ -886,9 +830,8 @@
   function dragDrop(){
     if (!dragState.tile) return;
     var moved = dragState.active;
-    dragState.tile.classList.remove("dragging");
-    document.body.classList.remove("drag-mode");
-    try { if (dragState.tile.releasePointerCapture && dragState.pid != null) dragState.tile.releasePointerCapture(dragState.pid); } catch(err){}
+    var t = dragState.tile, pid = dragState.pid;
+    try { if (t.releasePointerCapture && pid != null) t.releasePointerCapture(pid); } catch(err){}
     dragReset();
     if (moved) {
       dragState.suppress = true;
@@ -917,8 +860,7 @@
     state.items = next;
     dataSig = sigOf(state.items);                 /* الـ poll ميعيدش الرسم بعد الحفظ */
     orderHoldUntil = Date.now() + 6000;
-    if (!state.key) return;
-    rpc("hub_reorder", { p_key: state.key, p_ids: ids }).then(function(){
+    rpc("hub_reorder", { p_ids: ids }).then(function(){
       orderHoldUntil = Date.now() + 2500;
     }).catch(function(){
       toast("الترتيب مش اتحفظ — جرّب تاني");
@@ -933,7 +875,7 @@
   document.addEventListener("pointerup", dragDrop);
   document.addEventListener("pointercancel", dragDrop);
   document.addEventListener("touchmove", function(e){
-    if (dragState.active && e.cancelable) e.preventDefault();       /* مفيش سكرول وانت بتسحب */
+    if (dragState.active && e.cancelable) e.preventDefault();     /* مفيش سكرول وانت بتسحب */
   }, { passive: false });
   document.addEventListener("dragstart", function(e){
     if (e.target && e.target.closest && e.target.closest(".tile")) e.preventDefault();
@@ -941,167 +883,6 @@
   document.addEventListener("click", function(e){
     if (dragState.suppress) { e.preventDefault(); e.stopPropagation(); dragState.suppress = false; }
   }, true);
-
-  /* ---------- التسعير: جدول بيتعدل من المكان ---------- */
-  var pricing = { data: null, sig: null, editing: false, timer: null };
-
-  function canon(v){
-    if (v && typeof v === "object") {
-      if (Object.prototype.toString.call(v) === "[object Array]") {
-        return "[" + v.map(canon).join(",") + "]";
-      }
-      return "{" + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ":" + canon(v[k]); }).join(",") + "}";
-    }
-    return JSON.stringify(v === undefined ? null : v);
-  }
-  function money(v){
-    if (v === null || v === undefined || v === "") return "—";
-    var n = Number(v);
-    return isFinite(n) ? String(n) : esc(String(v));
-  }
-  function pv(row, f, val, cls){
-    var text = (val === null || val === undefined || val === "") ? "—" : String(val);
-    var c = "pv" + (cls ? " " + cls : "");
-    if (!state.key) return '<span class="' + c + '">' + esc(text) + '</span>';
-    return '<span class="' + c + '" data-row="' + esc(row) + '" data-f="' + f + '" role="button" tabindex="0">' + esc(text) + '</span>';
-  }
-
-  function renderPricing(){
-    var d = pricing.data;
-    var body = document.getElementById("ptable-body");
-    if (!body) return;
-    var range = document.getElementById("price-range");
-    var ta = document.getElementById("pr-note");
-    if (!d || !d.rows) {
-      body.innerHTML = '<tr><td class="p-empty" colspan="3">التسعير لسه بيتحمّل…</td></tr>';
-      return;
-    }
-    body.innerHTML = d.rows.map(function(r){
-      return '<tr data-row="' + esc(r.id) + '">' +
-        '<td class="p-label">' + pv(r.id, "label", r.label, "") + '</td>' +
-        '<td class="p-price">' + pv(r.id, "price", r.price, "num") + '<i>ج.م</i></td>' +
-        '<td class="p-note">' + pv(r.id, "note", r.note, "") + '</td>' +
-      '</tr>';
-    }).join("");
-    if (range) {
-      range.innerHTML =
-        '<div class="pr-card low"><span class="pr-k">أقل حاجة</span>' +
-          '<span class="pr-v">' + pv("min", "value", d.min, "num") + '<i>ج.م</i></span>' +
-          '<span class="pr-n">' + pv("min", "note", d.minNote, "") + '</span></div>' +
-        '<div class="pr-card"><span class="pr-k">أكتر حاجة</span>' +
-          '<span class="pr-v">' + pv("max", "value", d.max, "num") + '<i>ج.م</i></span>' +
-          '<span class="pr-n">' + pv("max", "note", d.maxNote, "") + '</span></div>';
-    }
-    if (ta) {
-      if (document.activeElement !== ta) ta.value = d.note || "";
-      ta.readOnly = !state.key;
-    }
-    var c = document.getElementById("pricing-count");
-    if (c) c.textContent = String(d.rows.length);
-  }
-
-  function fieldValue(row, f){
-    var d = pricing.data;
-    if (!d) return "";
-    if (row === "min" || row === "max") return f === "value" ? d[row] : d[row + "Note"];
-    var r = (d.rows || []).filter(function(x){ return x.id === row; })[0];
-    if (!r) return "";
-    return f === "price" ? r.price : (f === "label" ? r.label : r.note);
-  }
-  function numOr(raw){
-    var n = parseInt(String(raw).replace(/[^0-9-]/g, ""), 10);
-    return isFinite(n) ? n : 0;
-  }
-  function setField(row, f, raw){
-    var d = pricing.data;
-    if (!d) return;
-    if (row === "min" || row === "max") {
-      if (f === "value") d[row] = numOr(raw);
-      else d[row + "Note"] = String(raw).trim();
-      return;
-    }
-    var r = (d.rows || []).filter(function(x){ return x.id === row; })[0];
-    if (!r) return;
-    if (f === "price") r.price = numOr(raw);
-    else if (f === "label") { var t = String(raw).trim(); if (t) r.label = t; }
-    else r.note = String(raw).trim();
-  }
-
-  function startEdit(el){
-    if (!state.key || pricing.editing) return;
-    var row = el.getAttribute("data-row"), f = el.getAttribute("data-f");
-    if (!row || !f) return;
-    var inp = document.createElement("input");
-    inp.className = "p-edit" + ((f === "price" || f === "value") ? " num" : "");
-    inp.value = String(fieldValue(row, f) === null || fieldValue(row, f) === undefined ? "" : fieldValue(row, f));
-    if (f === "price" || f === "value") { inp.type = "text"; inp.inputMode = "numeric"; }
-    pricing.editing = true;
-    el.parentNode.replaceChild(inp, el);
-    try { inp.focus(); inp.select(); } catch(e){}
-    var closed = false;
-    function finish(save){
-      if (closed) return;
-      closed = true;
-      pricing.editing = false;
-      if (save) setField(row, f, inp.value);
-      renderPricing();
-      if (save) queuePriceSave(f !== "note");
-    }
-    inp.addEventListener("blur", function(){ finish(true); });
-    inp.addEventListener("keydown", function(e){
-      if (e.key === "Enter") { e.preventDefault(); inp.blur(); }
-      else if (e.key === "Escape") { e.preventDefault(); finish(false); }
-    });
-  }
-
-  function queuePriceSave(announce){
-    if (!state.key || !pricing.data) return;
-    pricing.sig = canon(pricing.data);
-    clearTimeout(pricing.timer);
-    pricing.timer = setTimeout(function(){
-      rpc("hub_pricing_save", { p_key: state.key, p_data: pricing.data }).then(function(){
-        if (announce) toast("اتحفظ");
-      }).catch(function(){
-        toast("السعر مش اتحفظ — جرّب تاني");
-        pricing.sig = null;
-        loadPricing();
-      });
-    }, 900);
-  }
-
-  function loadPricing(){
-    return rpc("hub_pricing_get", {}).then(function(d){
-      if (!d || !d.rows) return;
-      var sig = canon(d);
-      if (sig === pricing.sig) return;
-      if (pricing.editing) return;
-      var ta = document.getElementById("pr-note");
-      if (ta && document.activeElement === ta) return;
-      pricing.data = d;
-      pricing.sig = sig;
-      renderPricing();
-    }).catch(function(){});
-  }
-
-  var ps = document.getElementById("pricing-section");
-  if (ps) {
-    ps.addEventListener("click", function(e){
-      var el = e.target.closest && e.target.closest(".pv[data-row]");
-      if (el) { e.preventDefault(); startEdit(el); }
-    });
-    ps.addEventListener("keydown", function(e){
-      var el = e.target.closest && e.target.closest(".pv[data-row]");
-      if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startEdit(el); }
-    });
-  }
-  var noteEl = document.getElementById("pr-note");
-  if (noteEl) {
-    noteEl.addEventListener("input", function(){
-      if (!state.key || !pricing.data) return;
-      pricing.data.note = noteEl.value;
-      queuePriceSave(false);
-    });
-  }
 
   /* ---------- أحداث ---------- */
   document.addEventListener("click", function(e){
@@ -1114,23 +895,17 @@
     if (seg) { pickKind(seg.getAttribute("data-kind")); return; }
     if (t.id === "add-open") { openSheet(); return; }
     if (t.id === "f-save") { save(); return; }
-    if (t.id === "own") { if (state.key) { clearKey(); } else { showKeyEntry(); } return; }
-    if (t.id === "key-save") { saveKey(); return; }
-    if (t.id === "key-cancel") { hideKeyEntry(); return; }
+    if (t.closest("#edit-toggle")) { toggleEdit(); return; }
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { closeSheet(); hideKeyEntry(); }
-    if (e.key === "Enter" && e.target && e.target.id === "f-key") { e.preventDefault(); saveKey(); }
+    if (e.key === "Escape") closeSheet();
   });
 
   applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
-  bootKey();
-  ownLabel();
+  applyEdit(false);
   render();
-  renderPricing();
   load();
-  loadPricing();
 })();
 </script>
 </body>
