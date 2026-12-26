@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261225-0318">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261226-0340">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -189,6 +189,25 @@
   body.drag-mode{touch-action:none; user-select:none; -webkit-user-select:none}
   body.drag-mode .tile-link{pointer-events:none}
 
+  /* ===== الفلتر والأقسام ===== */
+  .filters{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 20px}
+  .fchips{display:flex; flex-wrap:wrap; gap:6px; min-width:0}
+  .fchip{display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font:inherit; font-size:12px; font-weight:750; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .fchip[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff}
+  html[data-theme="dark"] .fchip[aria-pressed="true"]{color:#06120c}
+  .fchip .n{font-size:10px; opacity:.72; direction:ltr; font-weight:800}
+  .fsearch{display:flex; align-items:center; gap:7px; flex:1 1 160px; min-width:140px; height:35px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--faint)}
+  .fsearch svg{width:14px; height:14px; flex:0 0 auto}
+  .fsearch input{flex:1; min-width:0; border:0; background:none; color:var(--ink); font:inherit; font-size:12.5px; outline:none}
+  .fsearch input::placeholder{color:var(--faint)}
+  .tile-move{display:none; position:absolute; inset-inline:6px; bottom:6px; z-index:3}
+  body.edit .tile-move{display:block}
+  body.edit .tile{padding-bottom:32px}
+  .tile-mv{display:block; width:100%; height:20px; padding:0 4px; border:1px solid var(--line); border-radius:999px; background:var(--del-bg); color:var(--del-ink); font:inherit; font-size:9px; font-weight:800; text-align:center; text-align-last:center; cursor:pointer; appearance:none; -webkit-appearance:none}
+  .tile-mv:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
+  .tile-mv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9182' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:left 7px center; background-size:8px 8px}
+  .sec-empty{grid-column:1 / -1; padding:14px; border:1px dashed var(--line); border-radius:16px; color:var(--faint); font-size:11.5px; text-align:center; line-height:1.8}
+
   .empty{grid-column:1 / -1; padding:22px 16px; border:1px dashed var(--line); border-radius:18px; color:var(--faint); font-size:12px; text-align:center; line-height:1.8}
 
   @media (min-width:480px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -321,21 +340,15 @@
     </div>
   </div>
 
-  <section class="section" id="reports-section">
-    <div class="section-head">
-      <h2 class="section-title">تقارير وملفات</h2>
-      <span class="section-count" id="reports-count"></span>
-    </div>
-    <div class="grid" id="reports"></div>
-  </section>
+  <div class="filters">
+    <div class="fchips" id="fchips"></div>
+    <label class="fsearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="دوّر بالاسم…" autocomplete="off" aria-label="دوّر بالاسم">
+    </label>
+  </div>
 
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">روابط</h2>
-      <span class="section-count" id="links-count"></span>
-    </div>
-    <div class="grid" id="links"></div>
-  </section>
+  <div id="sections"></div>
 
   <footer>
     <span class="stamp" id="stamp">ZIO</span>
@@ -362,6 +375,16 @@
       <div class="seg" id="seg">
         <button type="button" data-kind="link" aria-pressed="true">لينك</button>
         <button type="button" data-kind="report" aria-pressed="false">تقرير أو ملف</button>
+      </div>
+
+      <div class="field">
+        <label>القسم</label>
+        <div class="fchips" id="sec-pick">
+          <button type="button" class="fchip" data-sec="shops" aria-pressed="false">محلات</button>
+          <button type="button" class="fchip" data-sec="work" aria-pressed="true">شغل</button>
+          <button type="button" class="fchip" data-sec="accounts" aria-pressed="false">أكونتات</button>
+          <button type="button" class="fchip" data-sec="files" aria-pressed="false">ملفات</button>
+        </div>
       </div>
 
       <div class="field">
@@ -400,13 +423,12 @@
 
   /* احتياطي: لو الداتا مش راضية تحمّل، الصفحة تعرض اللينكات الأساسية على الأقل */
   var FALLBACK = [
-    { id:"f1", kind:"report", title:"اللي تاخده من كل محل في 3 مراحل", note:"قايمة تعلّم عليها وانت واقف في المحل", url:"checklist.html", tag:"تقرير", created_at:"2026-12-25T00:14:00Z" },
-    { id:"f2", kind:"link", title:"صفحة ZIO Real Estate على فيسبوك", note:"تابع صفحة العقارات", url:"https://www.facebook.com/61598058653341", tag:"facebook", created_at:"2026-12-24T00:00:00Z" },
-    { id:"f3", kind:"link", title:"ZIO Real Estate على انستجرام", note:"بيع وإيجار عقارات في الجيزة", url:"https://www.instagram.com/zio.realestate.eg/", tag:"instagram", created_at:"2026-12-24T00:00:00Z" },
-    { id:"f4", kind:"link", title:"بروفايلي على فيسبوك", note:"الملف الشخصي", url:"https://www.facebook.com/profile.php?id=61597406477528", tag:"facebook", created_at:"2026-12-24T00:00:00Z" },
-    { id:"f5", kind:"link", title:"ديمو صفحة الأوردرات", note:"جرّب صفحة الطلبات", url:"https://zioeg.github.io/kawalis/", tag:"globe", created_at:"2026-12-24T00:00:00Z" },
-    { id:"f6", kind:"link", title:"الكود على GitHub", note:"ملفات المشروع", url:"https://github.com/zioeg/kawalis", tag:"github", created_at:"2026-12-24T00:00:00Z" },
-    { id:"f7", kind:"link", title:"سوبابيز", note:"لوحة تحكم المشروع", url:"https://supabase.com/dashboard/project/agskgtkzbvqehyptymuf", tag:"supabase", created_at:"2026-12-24T00:00:00Z" }
+    { id:"f1", kind:"report", title:"اللي تاخده من كل محل في 3 مراحل", note:"قايمة تعلّم عليها وانت واقف في المحل", url:"checklist.html", tag:"report", created_at:"2026-12-25T00:14:00Z", category:"files" },
+    { id:"f2", kind:"link", title:"صفحة الطلبات — فود زون", note:"الزبون بيطلب من هنا", url:"https://zioeg.github.io/kawalis/foodzone/", tag:"globe", created_at:"2026-12-26T00:00:00Z", category:"shops" },
+    { id:"f3", kind:"link", title:"شاشة الطلبات — فود زون", note:"الطلبات اللي بتوصل المحل", url:"https://zioeg.github.io/kawalis/foodzone/shop.html", tag:"globe", created_at:"2026-12-26T00:00:00Z", category:"shops" },
+    { id:"f4", kind:"link", title:"موقع كواليس", note:"نظام طلبات للمطاعم والكافيهات", url:"https://zioeg.github.io/", tag:"globe", created_at:"2026-12-25T07:32:00Z", category:"work" },
+    { id:"f5", kind:"link", title:"بروفايلي على فيسبوك", note:"الملف الشخصي", url:"https://www.facebook.com/profile.php?id=61597406477528", tag:"facebook", created_at:"2026-12-24T10:00:00Z", category:"accounts" },
+    { id:"f6", kind:"link", title:"الكود على GitHub", note:"ملفات المشروع", url:"https://github.com/zioeg/kawalis", tag:"github", created_at:"2026-12-25T00:52:00Z", category:"work" }
   ];
 
   var ICONS = {
@@ -419,11 +441,24 @@
   };
   var ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-  var state = { items: [], kind: "link", busy: false };
+  var SECTIONS = [
+    { key:"shops",    label:"صفحات المحلات", short:"محلات" },
+    { key:"work",     label:"صفحات الشغل",   short:"شغل" },
+    { key:"accounts", label:"الأكونتات",      short:"أكونتات" },
+    { key:"files",    label:"ملفات وتقارير",  short:"ملفات" }
+  ];
+  var CAT_KEYS = ["shops", "work", "accounts", "files"];
+  function catOf(it){ var c = it && it.category; return CAT_KEYS.indexOf(c) >= 0 ? c : "work"; }
+  function secLabel(k, short){
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === k) return short ? SECTIONS[i].short : SECTIONS[i].label;
+    return "";
+  }
+
+  var state = { items: [], kind: "link", cat: "work", filter: "all", q: "", busy: false };
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261225-0318";
+  var BUILD = "20261226-0340";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
@@ -494,6 +529,14 @@
     if (it.created_at) chips.push('<span class="chip date">' + esc(fmtDate(it.created_at)) + '</span>');
     if (it.by_agent) chips.push('<span class="chip agent">من إنستنكت</span>');
 
+    var cur = catOf(it);
+    var mv = '<select class="tile-mv" data-move="' + esc(it.id) + '" aria-label="القسم — انقله لقسم تاني">';
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var sc = SECTIONS[i];
+      mv += '<option value="' + sc.key + '"' + (sc.key === cur ? " selected" : "") + '>' + esc(sc.short) + '</option>';
+    }
+    mv += '</select>';
+
     var url = it.url || "#";
     var ext = /^https?:/i.test(url);
     return '<div class="tile" data-icon="' + ic + '" data-id="' + esc(it.id) + '">' +
@@ -502,32 +545,69 @@
       '<span class="tile-name">' + esc(it.title) + '</span>' +
       (it.note ? '<span class="tile-note">' + esc(it.note) + '</span>' : "") +
       (chips.length ? '<span class="tile-meta">' + chips.join("") + '</span>' : "") +
+      '<span class="tile-move">' + mv + '</span>' +
       '<button class="tile-del" type="button" data-del="' + esc(it.id) + '" aria-label="امسح">✕</button>' +
     '</div>';
   }
 
+  function matchFilter(it){
+    if (state.filter !== "all" && catOf(it) !== state.filter) return false;
+    if (state.q) {
+      var hay = ((it.title || "") + " " + (it.note || "") + " " + (it.url || "")).toLowerCase();
+      if (hay.indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+
+  function emptyHint(k){
+    return k === "shops" ? "مفيش صفحات محلات هنا."
+      : k === "work" ? "مفيش صفحات شغل هنا."
+      : k === "accounts" ? "مفيش أكونتات هنا."
+      : "مفيش ملفات هنا.";
+  }
+
   function render(){
-    var reports = state.items.filter(function(i){ return i.kind === "report"; });
-    var links = state.items.filter(function(i){ return i.kind !== "report"; });
+    var host = document.getElementById("sections");
+    if (!host) return;
+    var shown = state.items.filter(matchFilter);
+    var html = "";
 
-    var rEl = document.getElementById("reports");
-    var lEl = document.getElementById("links");
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var sec = SECTIONS[i];
+      if (state.filter !== "all" && state.filter !== sec.key) continue;
+      var list = shown.filter(function(it){ return catOf(it) === sec.key; });
+      if (!list.length && state.q) continue;          /* وانت بتدوّر: مش بنعرض أقسام فاضية */
+      html += '<section class="section" data-cat="' + sec.key + '">' +
+        '<div class="section-head">' +
+          '<h2 class="section-title">' + esc(sec.label) + '</h2>' +
+          '<span class="section-count">' + (list.length ? String(list.length) : "") + '</span>' +
+        '</div>' +
+        '<div class="grid">' + (list.length ? list.map(tile).join("") : '<div class="sec-empty">' + emptyHint(sec.key) + '</div>') + '</div>' +
+      '</section>';
+    }
 
-    rEl.innerHTML = reports.length
-      ? reports.map(tile).join("")
-      : '<div class="empty">مفيش تقارير لسه. أي تقرير مهم هيظهر هنا.</div>';
-    lEl.innerHTML = links.length
-      ? links.map(tile).join("")
-      : '<div class="empty">مفيش روابط لسه — زوّد اللي انت عايزه.</div>';
+    if (!html) html = '<div class="empty">مفيش حاجة بالاسم ده — جرّب كلمة تانية.</div>';
+    host.innerHTML = html;
+    renderChips();
+  }
 
-    document.getElementById("reports-count").textContent = reports.length ? String(reports.length) : "";
-    document.getElementById("links-count").textContent = links.length ? String(links.length) : "";
+  function renderChips(){
+    var box = document.getElementById("fchips");
+    if (!box) return;
+    var total = state.items.length;
+    var html = '<button type="button" class="fchip" data-filter="all" aria-pressed="' + (state.filter === "all") + '">الكل<span class="n">' + total + '</span></button>';
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var k = SECTIONS[i].key;
+      var n = state.items.filter(function(it){ return catOf(it) === k; }).length;
+      html += '<button type="button" class="fchip" data-filter="' + k + '" aria-pressed="' + (state.filter === k) + '">' + esc(SECTIONS[i].short) + '<span class="n">' + n + '</span></button>';
+    }
+    box.innerHTML = html;
   }
 
   function sigOf(items){
     try {
       return JSON.stringify((items || []).map(function(i){
-        return [i.id, i.title, i.note, i.url, i.kind, i.tag, i.by_agent, i.created_at];
+        return [i.id, i.title, i.note, i.url, i.kind, i.tag, i.by_agent, i.created_at, i.category];
       }));
     } catch(e){ return ""; }
   }
@@ -545,7 +625,7 @@
   }
 
   function load(){
-    return rpc("hub_list").then(function(d){
+    return rpc("hub_list2").catch(function(){ return rpc("hub_list"); }).then(function(d){
       var arr = Array.isArray(d) ? d : (d && d.hub_list) || [];
       var next = arr.length ? arr : FALLBACK;
       var sig = sigOf(next);
@@ -615,6 +695,8 @@
 
   /* ---------- إضافة ---------- */
   function openSheet(){
+    state.cat = state.filter !== "all" ? state.filter : state.cat;
+    pickSec(state.cat);
     document.getElementById("sheet").setAttribute("open", "");
     document.getElementById("f-err").textContent = "";
     setTimeout(function(){ document.getElementById("f-title").focus(); }, 120);
@@ -630,6 +712,37 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-kind") === k ? "true" : "false");
     }
+  }
+
+  function pickSec(k){
+    state.cat = CAT_KEYS.indexOf(k) >= 0 ? k : "work";
+    var btns = document.querySelectorAll("#sec-pick button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-sec") === state.cat ? "true" : "false");
+    }
+  }
+
+  /* ---------- نقل عنصر من قسم لقسم ---------- */
+  function move(id, cat){
+    if (CAT_KEYS.indexOf(cat) < 0) return;
+    var it = null;
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) it = state.items[i];
+    if (!it) return;
+    var old = catOf(it);
+    if (old === cat) { toast("هو أصلاً في " + secLabel(cat, true)); return; }
+    it.category = cat;
+    dataSig = sigOf(state.items);
+    orderHoldUntil = Date.now() + 5000;
+    render();
+    toast("اتنقل لـ" + secLabel(cat, true));
+    rpc("hub_move", { p_id: id, p_category: cat }).then(function(){
+      orderHoldUntil = Date.now() + 1500;
+    }).catch(function(){
+      it.category = old;
+      dataSig = null; orderHoldUntil = 0;
+      render();
+      toast("مقدرتش أنقل — جرّب تاني");
+    });
   }
 
   function save(){
@@ -656,12 +769,16 @@
       p_kind: state.kind,
       p_tag: state.kind === "report" ? "report" : null,
       p_by_agent: false
-    }).then(function(){
+    }).then(function(row){
+      var id = row && row.id;
       document.getElementById("f-title").value = "";
       document.getElementById("f-note").value = "";
       document.getElementById("f-url").value = "";
       closeSheet();
-      toast("اتضافت");
+      toast("اتضافت في " + secLabel(state.cat, true));
+      if (id && state.cat !== "work") {
+        return rpc("hub_move", { p_id: id, p_category: state.cat }).catch(function(){}).then(function(){ return load(); });
+      }
       return load();
     }).catch(function(e){
       if (e.code === "FORBIDDEN") { errEl.textContent = "المفتاح مش مظبوط على الجهاز ده — ادخل المالك تاني."; }
@@ -741,6 +858,7 @@
     var el = e.target;
     if (!el || !el.closest) return;
     if (el.closest(".tile-del")) return;                        /* زرار المسح له شغله */
+    if (el.closest(".tile-move")) return;                       /* زراير النقل لها شغلها */
     var t = el.closest(".tile");
     if (!t) return;
     dragState.tile = t;
@@ -831,28 +949,37 @@
     if (!dragState.tile) return;
     var moved = dragState.active;
     var t = dragState.tile, pid = dragState.pid;
+    var tid = t.getAttribute("data-id");
+    var secEl = t.parentElement ? t.parentElement.closest(".section") : null;
+    var newCat = secEl ? secEl.getAttribute("data-cat") : null;
+    var ids = moved ? currentOrderIds() : null;
     try { if (t.releasePointerCapture && pid != null) t.releasePointerCapture(pid); } catch(err){}
     dragReset();
     if (moved) {
       dragState.suppress = true;
       setTimeout(function(){ dragState.suppress = false; }, 350);
-      saveOrder();
+      saveOrder(ids);
+      if (tid && newCat) {
+        var it = null;
+        for (var i = 0; i < state.items.length; i++) if (state.items[i].id === tid) it = state.items[i];
+        if (it && catOf(it) !== newCat) move(tid, newCat);
+      }
     }
   }
 
   function currentOrderIds(){
     var ids = [];
-    ["reports", "links"].forEach(function(id){
-      var el = document.getElementById(id);
-      if (!el) return;
-      [].forEach.call(el.querySelectorAll(".tile"), function(t){ ids.push(t.getAttribute("data-id")); });
+    var host = document.getElementById("sections");
+    if (!host) return ids;
+    [].forEach.call(host.querySelectorAll(".grid .tile"), function(t){
+      var id = t.getAttribute("data-id");
+      if (id) ids.push(id);
     });
     return ids;
   }
 
-  function saveOrder(){
-    var ids = currentOrderIds();
-    if (!ids.length) return;
+  function saveOrder(ids){
+    if (!ids || !ids.length) return;
     var byId = {}, next = [];
     state.items.forEach(function(i){ byId[i.id] = i; });
     ids.forEach(function(id){ if (byId[id]) { next.push(byId[id]); delete byId[id]; } });
@@ -891,11 +1018,30 @@
     if (t.closest('[data-close]')) { closeSheet(); return; }
     var d = t.closest("[data-del]");
     if (d) { e.preventDefault(); del(d.getAttribute("data-del"), d); return; }
+    if (t.closest(".tile-mv")) { return; }
+    var fc = t.closest("[data-filter]");
+    if (fc) { state.filter = fc.getAttribute("data-filter"); render(); return; }
+    var sb = t.closest("#sec-pick button");
+    if (sb) { pickSec(sb.getAttribute("data-sec")); return; }
     var seg = t.closest("#seg button");
     if (seg) { pickKind(seg.getAttribute("data-kind")); return; }
     if (t.id === "add-open") { openSheet(); return; }
     if (t.id === "f-save") { save(); return; }
     if (t.closest("#edit-toggle")) { toggleEdit(); return; }
+  });
+
+  document.addEventListener("change", function(e){
+    var sel = e.target;
+    if (sel && sel.classList && sel.classList.contains("tile-mv")) {
+      move(sel.getAttribute("data-move"), sel.value);
+    }
+  });
+
+  document.addEventListener("input", function(e){
+    if (e.target && e.target.id === "q") {
+      state.q = String(e.target.value || "").trim().toLowerCase();
+      render();
+    }
   });
 
   document.addEventListener("keydown", function(e){
