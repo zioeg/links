@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261226-0340">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261226-0355">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -127,13 +127,14 @@
   }
 
   /* ===== الأقسام ===== */
-  .section{margin-bottom:clamp(20px,2.2vw,30px)}
-  .section-head{display:flex; align-items:baseline; gap:9px; margin:0 2px 12px}
-  .section-title{margin:0; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--muted)}
-  .section-count{font-size:11px; color:var(--faint); direction:ltr; letter-spacing:.06em}
+  .section{padding-top:clamp(16px,2vw,24px); border-top:1px solid var(--line); margin-bottom:clamp(22px,2.4vw,34px)}
+  #sections .section:first-child{border-top:0; padding-top:0}
+  .section-head{display:flex; align-items:center; gap:9px; margin:0 2px 16px}
+  .section-title{margin:0; font-size:14px; font-weight:850; letter-spacing:-.01em; color:var(--ink)}
+  .section-count{display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:var(--chip-bg); color:var(--chip-ink); font-size:10.5px; font-weight:800; direction:ltr}
 
   /* ===== شبكة البرامج — زي الهوم سكرين ===== */
-  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-content:start}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-content:start}
   .tile{
     position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
     gap:6px; padding:13px 8px 11px; min-height:118px;
@@ -206,11 +207,16 @@
   .tile-mv{display:block; width:100%; height:20px; padding:0 4px; border:1px solid var(--line); border-radius:999px; background:var(--del-bg); color:var(--del-ink); font:inherit; font-size:9px; font-weight:800; text-align:center; text-align-last:center; cursor:pointer; appearance:none; -webkit-appearance:none}
   .tile-mv:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
   .tile-mv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9182' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:left 7px center; background-size:8px 8px}
+  .log-sec{margin-top:30px}
+  .log{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+  .log li{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding-bottom:7px; border-bottom:1px dashed var(--line); font-size:11.5px; line-height:1.7}
+  .log-t{color:var(--faint); font-size:10.5px; white-space:nowrap}
+  .log-x{color:var(--muted)}
   .sec-empty{grid-column:1 / -1; padding:14px; border:1px dashed var(--line); border-radius:16px; color:var(--faint); font-size:11.5px; text-align:center; line-height:1.8}
 
   .empty{grid-column:1 / -1; padding:22px 16px; border:1px dashed var(--line); border-radius:18px; color:var(--faint); font-size:12px; text-align:center; line-height:1.8}
 
-  @media (min-width:480px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (min-width:480px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (min-width:700px){ .grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px} .tile{min-height:126px} }
   @media (min-width:900px){ .grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
   @media (min-width:1200px){ .grid{grid-template-columns:repeat(7,minmax(0,1fr))} .tile{min-height:134px; padding:14px 10px 12px} }
@@ -350,6 +356,14 @@
 
   <div id="sections"></div>
 
+  <section class="section log-sec" id="log-sec" hidden>
+    <div class="section-head">
+      <h2 class="section-title">آخر التغييرات</h2>
+      <span class="section-count" id="log-count"></span>
+    </div>
+    <ul class="log" id="log"></ul>
+  </section>
+
   <footer>
     <span class="stamp" id="stamp">ZIO</span>
     <span class="foot-note">اضغط «تعديل» لو عايز تغيّر حاجة</span>
@@ -458,7 +472,7 @@
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261226-0340";
+  var BUILD = "20261226-0355";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
@@ -591,6 +605,28 @@
     renderChips();
   }
 
+  function loadLog(){
+    rpc("hub_events_list", { p_limit: 12 }).then(function(rows){
+      var sec = document.getElementById("log-sec");
+      var ul = document.getElementById("log");
+      if (!sec || !ul) return;
+      if (!rows || !rows.length) { sec.setAttribute("hidden", ""); return; }
+      sec.removeAttribute("hidden");
+      document.getElementById("log-count").textContent = String(rows.length);
+      ul.innerHTML = rows.map(function(e){
+        var when = "";
+        try { when = new Date(e.at).toLocaleString("ar-EG", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" }); } catch(err){ when = ""; }
+        var t = "«" + esc(e.title || "") + "»";
+        var txt;
+        if (e.action === "add") txt = "اتضاف " + t + " في " + esc(secLabel(e.to_cat, true));
+        else if (e.action === "move") txt = t + " اتنقل من " + esc(secLabel(e.from_cat, true)) + " لـ " + esc(secLabel(e.to_cat, true));
+        else if (e.action === "delete") txt = "اتمسح " + t + " من " + esc(secLabel(e.from_cat, true));
+        else txt = "اتعدّل " + t;
+        return '<li><span class="log-x">' + txt + '</span><span class="log-t">' + esc(when) + '</span></li>';
+      }).join("");
+    }).catch(function(){});
+  }
+
   function renderChips(){
     var box = document.getElementById("fchips");
     if (!box) return;
@@ -635,6 +671,7 @@
         if (canRenderNow()) { render(); pendingRender = false; }
         else { pendingRender = true; }
       }
+      loadLog();
       var st = document.getElementById("stamp");
       if (st) st.textContent = "ZIO · " + fmtDate(new Date().toISOString());
     }).catch(function(){
@@ -737,6 +774,7 @@
     toast("اتنقل لـ" + secLabel(cat, true));
     rpc("hub_move", { p_id: id, p_category: cat }).then(function(){
       orderHoldUntil = Date.now() + 1500;
+      loadLog();
     }).catch(function(){
       it.category = old;
       dataSig = null; orderHoldUntil = 0;
@@ -809,6 +847,7 @@
       dataSig = sigOf(state.items);
       render();
       toast("اتمسحت");
+      loadLog();
       return load();
     }).catch(function(e){
       btn.disabled = false;
