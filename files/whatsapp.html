@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a110e">
+<title>رسالة الواتساب</title>
+<style>
+:root{color-scheme:dark;--bg:#0a110e;--card:#141d18;--line:#253129;--ink:#e9f0ea;--muted:#93a29a;--faint:#7f8e85;--green:#5cc196;--chip:rgba(92,193,150,.12);--chipink:#8fd8b4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{font-weight:850;font-size:15px;letter-spacing:-.02em}
+.brand b{color:var(--green)}
+.back{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+h1{font-size:clamp(22px,6vw,30px);margin:6px 0 4px;letter-spacing:-.03em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 13px;height:40px;background:var(--card);color:var(--faint)}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#06120c}
+.count{font-size:11.5px;color:var(--faint);margin:2px 2px 10px}
+ul.shops{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.shop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:8px;background:var(--chip);color:var(--chipink);font-size:11px;font-weight:800}
+h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.rate{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.area{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.hook{margin:6px 0 0;font-size:12.5px;color:var(--ink);opacity:.92}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.acts a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:750;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.acts a.call{background:var(--chip);border-color:transparent;color:var(--chipink)}
+.acts a.wa{background:#1f3b2f;border-color:#2b5a45;color:#9fe6bf}
+.tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:750;background:rgba(255,255,255,.05);color:var(--faint)}
+.note{margin:22px 0 0;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:12px}
+.empty{color:var(--faint);font-size:13px;text-align:center;padding:24px 0}
+
+.cardgen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.msg{margin:8px 0 0;font-size:13.5px;line-height:1.85;white-space:pre-wrap}
+.copy{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:750;border:1px solid var(--line);background:var(--chip);color:var(--chipink);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">ZIO · <b>كواليس</b></span>
+    <a class="back" href="/links/">كل الملفات</a>
+  </div>
+  <h1>رسالة الواتساب</h1>
+  <p class="sub">رسالة قصيرة لكل محل — انسخها وابعتها من رقمك.</p>
+  <div class="cardgen">
+    <h2 style="font-size:14px;margin:0 0 8px">رسالة عامة (لو مش عارف حاجة عن المحل)</h2>
+    <p class="msg" id="gen">يا ريس، أنا بعمل صفحة طلبات باسم المحل — الزبون يطلب منها، والطلب ينزل على شاشة عندك مكتوب ومظبوط. تحب أوريك على منيوكم في ٥ دقايق؟</p>
+    <div class="acts"><button class="copy" type="button" data-target="gen">انسخ الرسالة</button>
+    <a class="wa" href="https://wa.me/?text=يا ريس، أنا بعمل صفحة طلبات باسم المحل — الزبون يطلب منها، والطلب ينزل على شاشة عندك مكتوب ومظبوط. تحب أوريك على منيوكم في ٥ دقايق؟" target="_blank" rel="noopener">واتساب</a></div>
+  </div>
+  <p class="count" style="margin-top:18px">رسالة مخصوصة لكل محل — أول جملة مربوطة بحاجة في المحل نفسه:</p>
+  <ul class="shops">
+  <li class="shop">
+    <div class="head"><span class="rank">1</span><h3>رول زون</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m1">يا ريس، أنا شفت صفحتكم على فيسبوك — ٨٢ ألف متابع، وكل الأوردرات لسه بتتاخد بالتليفون. عندي حاجة تخلي الزبون يطلب من صفحة المحل نفسه.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m1">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201065058733?text=يا ريس، أنا شفت صفحتكم على فيسبوك — ٨٢ ألف متابع، وكل الأوردرات لسه بتتاخد بالتليفون. عندي حاجة تخلي الزبون يطلب من صفحة المحل نفسه." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">2</span><h3>فود زون</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m2">بص يا بطل، أنتم بتنشروا عروض كتير على الصفحة — بس الزبون مش قادر يطلب من البوست. أنا بعمل الصفحة اللي بيطلب منها.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m2">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201555206442?text=بص يا بطل، أنتم بتنشروا عروض كتير على الصفحة — بس الزبون مش قادر يطلب من البوست. أنا بعمل الصفحة اللي بيطلب منها." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">3</span><h3>كشري بيتزا كريب شيخ العرب</h3><span class="rate">العمرانية الشرقية</span></div>
+    <p class="msg" id="m3">أنا عامل نظام طلبات لمحل كريب، بنفس المنيو بتاعكم تقريبًا — عايز أوريك إزاي بيشتغل على منيوكم في ٥ دقايق؟</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m3">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201061670737?text=أنا عامل نظام طلبات لمحل كريب، بنفس المنيو بتاعكم تقريبًا — عايز أوريك إزاي بيشتغل على منيوكم في ٥ دقايق؟" target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">4</span><h3>مطعم دار اليمن</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m4">دار اليمن عندها ٤٧٠٠ تقييم وطلب على الخط الساخن — أنا بجيبلك الطلب مكتوب ومظبوط على شاشة، من غير مكالمة أصلاً.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m4">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201276518161?text=دار اليمن عندها ٤٧٠٠ تقييم وطلب على الخط الساخن — أنا بجيبلك الطلب مكتوب ومظبوط على شاشة، من غير مكالمة أصلاً." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">5</span><h3>روكنا كافيه</h3><span class="rate">نزلة السمان، الهرم</span></div>
+    <p class="msg" id="m5">روكنا أعلى تقييم في الهرم على جوجل — وعشان كده الطلب من الترابيزة هو اللي هيفرق معاك. أنا بعمل QR على كل ترابيزة بيطلب منه الزبون ويوصلك على الشاشة.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m5">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201114427441?text=روكنا أعلى تقييم في الهرم على جوجل — وعشان كده الطلب من الترابيزة هو اللي هيفرق معاك. أنا بعمل QR على كل ترابيزة بيطلب منه الزبون ويوصلك على الشاشة." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">6</span><h3>روف ٢٠٧</h3><span class="rate">الهرم، أبو الهول</span></div>
+    <p class="msg" id="m6">روف ٢٠٧ أعلى تقييم في الهرم على جوجل، ومفيش صفحة يقدر الزبون يطلب منها. أنا بعملها باسم المحل.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m6">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201117232823?text=روف ٢٠٧ أعلى تقييم في الهرم على جوجل، ومفيش صفحة يقدر الزبون يطلب منها. أنا بعملها باسم المحل." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">7</span><h3>مصرواي</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m7">١٧٤ ألف متابع، ورقم واحد أرضي هو اللي شايل الطلبات. أنا بجيبلك الصفحة اللي بتستقبل الطلب ٢٤ ساعة.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m7">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/20233880091?text=١٧٤ ألف متابع، ورقم واحد أرضي هو اللي شايل الطلبات. أنا بجيبلك الصفحة اللي بتستقبل الطلب ٢٤ ساعة." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">8</span><h3>كشري العريس</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m8">كشري العريس أكتر محل في فيصل بياخد أوردرات — الغلط في الطلب هو اللي بينزّل التقييم. النظام بيقفل الغلط ده.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m8">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201111287224?text=كشري العريس أكتر محل في فيصل بياخد أوردرات — الغلط في الطلب هو اللي بينزّل التقييم. النظام بيقفل الغلط ده." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">9</span><h3>سفاري ٢٠٠٠ — كايرو مول</h3><span class="rate">الهرم</span></div>
+    <p class="msg" id="m9">سفاري عندها فروع ومتابعين — الفرق إن كل فرع يقدر يستقبل طلبه على شاشته لوحده.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m9">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201111129097?text=سفاري عندها فروع ومتابعين — الفرق إن كل فرع يقدر يستقبل طلبه على شاشته لوحده." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">10</span><h3>الصواف الكبابجي — ترسا</h3><span class="rate">الهرم، ترسا</span></div>
+    <p class="msg" id="m10">المشويات عندكم أعلى فاتورة في المنطقة، وكلها بتتاخد بالتليفون. النظام بيعرض السلة والإجمالي قبل التأكيد.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m10">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201110991107?text=المشويات عندكم أعلى فاتورة في المنطقة، وكلها بتتاخد بالتليفون. النظام بيعرض السلة والإجمالي قبل التأكيد." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">11</span><h3>أليكس توب</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m11">٩٠ ألف متابع ورقم أرضي — الفرق بين بوست فيه عروض وبين صفحة الزبون يطلب منها فورًا.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m11">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/20237447220?text=٩٠ ألف متابع ورقم أرضي — الفرق بين بوست فيه عروض وبين صفحة الزبون يطلب منها فورًا." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">12</span><h3>دوار العمدة</h3><span class="rate">الهرم، المريوطية</span></div>
+    <p class="msg" id="m12">دوار العمدة بيستقبل عائلات — الاستلام من المحل بـ QR بيوفر على الكاشير وقت كبير.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m12">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201067368088?text=دوار العمدة بيستقبل عائلات — الاستلام من المحل بـ QR بيوفر على الكاشير وقت كبير." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">13</span><h3>كافيه كهرمانة</h3><span class="rate">الهرم، محور اللبيني</span></div>
+    <p class="msg" id="m13">كافيه كهرمانة عندكم ١٠٧٥ تقييم على جوجل ومفيش صفحة طلب. أنا بعملها على منيوكم.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m13">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201000888656?text=كافيه كهرمانة عندكم ١٠٧٥ تقييم على جوجل ومفيش صفحة طلب. أنا بعملها على منيوكم." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">14</span><h3>كريب بينو</h3><span class="rate">الثلاثيني، العمرانية</span></div>
+    <p class="msg" id="m14">أنا عملت نظام لمحل كريب في شارع الشعب — نفس شغلكم. تحب تشوفه على منيوكم؟</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m14">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201069959199?text=أنا عملت نظام لمحل كريب في شارع الشعب — نفس شغلكم. تحب تشوفه على منيوكم؟" target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">15</span><h3>فطاطري خاتم المرسلين الأصلي</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m15">١٥٦٨ تقييم ومحل شغال ٢٤ ساعة — التقييم بيقول إن المشكلة في الطلب نفسه. ده اللي النظام بيحله.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m15">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/20237801030?text=١٥٦٨ تقييم ومحل شغال ٢٤ ساعة — التقييم بيقول إن المشكلة في الطلب نفسه. ده اللي النظام بيحله." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">16</span><h3>حضرموت العروبة</h3><span class="rate">الهرم، المريوطية</span></div>
+    <p class="msg" id="m16">طلب المندي غالبًا كبير — النظام بيخلي الزبون يبني الطلب بنفسه والإجمالي يظهر له قبل ما يتأكد.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m16">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201015604010?text=طلب المندي غالبًا كبير — النظام بيخلي الزبون يبني الطلب بنفسه والإجمالي يظهر له قبل ما يتأكد." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">17</span><h3>تري كافيه</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m17">عندي حاجة صغيرة تبدأ بيها: منيو باسم الكافيه على لينك واحد تحطه في البايو.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m17">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201066254322?text=عندي حاجة صغيرة تبدأ بيها: منيو باسم الكافيه على لينك واحد تحطه في البايو." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">18</span><h3>مستر كوكو</h3><span class="rate">الهرم</span></div>
+    <p class="msg" id="m18">أنتم على Talabat وelmenus — أنا بجيبلك نفس الأوردر على قناتك من غير عمولة.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m18">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201001500827?text=أنتم على Talabat وelmenus — أنا بجيبلك نفس الأوردر على قناتك من غير عمولة." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">19</span><h3>راديو كافيه</h3><span class="rate">خاتم المرسلين، شارع الشعب</span></div>
+    <p class="msg" id="m19">أنتم على شارع الشعب و٢٤ ساعة — الصفحة دي بتخلي الطلب يوصلك مكتوب حتى وأنت زحمة.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m19">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201008050010?text=أنتم على شارع الشعب و٢٤ ساعة — الصفحة دي بتخلي الطلب يوصلك مكتوب حتى وأنت زحمة." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">20</span><h3>هابي جو</h3><span class="rate">الهرم</span></div>
+    <p class="msg" id="m20">عندي منيو وصفحة طلب باسم المحل — أوريك عليها في دقيقتين؟</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m20">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201028092607?text=عندي منيو وصفحة طلب باسم المحل — أوريك عليها في دقيقتين؟" target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">21</span><h3>كافيه سفاري</h3><span class="rate">فيصل، الطالبية</span></div>
+    <p class="msg" id="m21">الكافيه على شارع الملك فيصل — صفحة طلب باسمه بتخلي الزبون يطلب وهو واقف.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m21">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201114520279?text=الكافيه على شارع الملك فيصل — صفحة طلب باسمه بتخلي الزبون يطلب وهو واقف." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">22</span><h3>بيور</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m22">٧٧٤ تقييم ومفيش صفحة طلب — تحب أشوفك شكلها على منيوك في يوم؟</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m22">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201066207738?text=٧٧٤ تقييم ومفيش صفحة طلب — تحب أشوفك شكلها على منيوك في يوم؟" target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">23</span><h3>جولد مور كافية</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m23">أقدر أعملك منيو باسم الكافيه على لينك واحد تبعته للعملاء.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m23">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201080611088?text=أقدر أعملك منيو باسم الكافيه على لينك واحد تبعته للعملاء." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">24</span><h3>ليالي الحلمية</h3><span class="rate">فيصل</span></div>
+    <p class="msg" id="m24">على شارع الملك فيصل — صفحة طلب باسم المحل بتوفر على الكاشير نص المكالمات.</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m24">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201095023358?text=على شارع الملك فيصل — صفحة طلب باسم المحل بتوفر على الكاشير نص المكالمات." target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  <li class="shop">
+    <div class="head"><span class="rank">25</span><h3>ميلكانو كوفي</h3><span class="rate">العمرانية الغربية</span></div>
+    <p class="msg" id="m25">عندي منيو إلكتروني بسيط باسم الكافيه — أوريك عليه في دقيقتين؟</p>
+    <div class="acts">
+      <button class="copy" type="button" data-target="m25">انسخ الرسالة</button>
+      <a class="wa" href="https://wa.me/201064777305?text=عندي منيو إلكتروني بسيط باسم الكافيه — أوريك عليه في دقيقتين؟" target="_blank" rel="noopener">ابعتها واتساب</a>
+    </div>
+  </li>
+  </ul>
+</div>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('.copy'); if(!b) return;
+    var el=document.getElementById(b.getAttribute('data-target')); if(!el) return;
+    var txt=el.textContent;
+    var done=function(){ b.textContent='اتنسخت ✓'; setTimeout(function(){ b.textContent='انسخ الرسالة'; },1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(fallback); } else fallback();
+    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');done();}catch(err){} document.body.removeChild(t); }
+  });
+})();
+</script>
+</body>
+</html>
