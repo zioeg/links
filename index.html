@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261226-0355">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261229-0745">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -456,12 +456,13 @@
   var ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   var SECTIONS = [
+    { key:"sales",    label:"ملفات البيع",    short:"بيع" },
     { key:"shops",    label:"صفحات المحلات", short:"محلات" },
     { key:"work",     label:"صفحات الشغل",   short:"شغل" },
     { key:"accounts", label:"الأكونتات",      short:"أكونتات" },
     { key:"files",    label:"ملفات وتقارير",  short:"ملفات" }
   ];
-  var CAT_KEYS = ["shops", "work", "accounts", "files"];
+  var CAT_KEYS = ["sales", "shops", "work", "accounts", "files"];
   function catOf(it){ var c = it && it.category; return CAT_KEYS.indexOf(c) >= 0 ? c : "work"; }
   function secLabel(k, short){
     for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === k) return short ? SECTIONS[i].short : SECTIONS[i].label;
@@ -472,7 +473,7 @@
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261226-0355";
+  var BUILD = "20261229-0745";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
@@ -574,7 +575,8 @@
   }
 
   function emptyHint(k){
-    return k === "shops" ? "مفيش صفحات محلات هنا."
+    return k === "sales" ? "مفيش ملفات بيع هنا."
+      : k === "shops" ? "مفيش صفحات محلات هنا."
       : k === "work" ? "مفيش صفحات شغل هنا."
       : k === "accounts" ? "مفيش أكونتات هنا."
       : "مفيش ملفات هنا.";
@@ -590,7 +592,7 @@
       var sec = SECTIONS[i];
       if (state.filter !== "all" && state.filter !== sec.key) continue;
       var list = shown.filter(function(it){ return catOf(it) === sec.key; });
-      if (!list.length && state.q) continue;          /* وانت بتدوّر: مش بنعرض أقسام فاضية */
+      if (!list.length && state.filter !== sec.key) continue;   /* مش بنعرض قسم فاضي */
       html += '<section class="section" data-cat="' + sec.key + '">' +
         '<div class="section-head">' +
           '<h2 class="section-title">' + esc(sec.label) + '</h2>' +
