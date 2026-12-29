@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-build="20261229-0745">
+<html lang="ar" dir="rtl" data-theme="dark" data-build="20261229-0755">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -473,7 +473,7 @@
   var POLL_MS = 45000;          /* كل 45 ثانية: هل في حاجة جديدة؟ */
   var dataSig = null;           /* بصمة آخر داتا اتعرضت */
   var pendingRender = false;    /* داتا جديدة مستنية الشيت يقفل */
-  var BUILD = "20261229-0745";
+  var BUILD = "20261229-0755";
   var orderHoldUntil = 0;      /* بعد سحب/حفظ ترتيب: منعملش poll يقلبه */
 
   /* ---------- الوضع: دارك أو فاتح، والاختيار بيتخزن على الجهاز ---------- */
@@ -637,6 +637,7 @@
     for (var i = 0; i < SECTIONS.length; i++) {
       var k = SECTIONS[i].key;
       var n = state.items.filter(function(it){ return catOf(it) === k; }).length;
+      if (!n && state.filter !== k) continue;
       html += '<button type="button" class="fchip" data-filter="' + k + '" aria-pressed="' + (state.filter === k) + '">' + esc(SECTIONS[i].short) + '<span class="n">' + n + '</span></button>';
     }
     box.innerHTML = html;
